@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Comptoir+ — La boutique en ligne des artisans de l’agroalimentaire</title>
-  <link rel="icon" href="assets/logo-comptoir.jpg" />
+  <link rel="icon" href="assets/logo-comptoir.png" />
   <script>
     (function () {
       try {
@@ -80,13 +80,12 @@
       color: inherit;
     }
     .brand-mark {
-      width: 52px;
-      height: 52px;
+      width: 58px;
+      height: 58px;
       flex-shrink: 0;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #0a0a0a;
-      box-shadow: 0 1px 0 rgba(28, 51, 38, 0.12);
+      object-fit: contain;
+      background: transparent;
+      border-radius: 0;
     }
     .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
     .brand-name {
@@ -295,6 +294,7 @@
       color: #fff;
       border: 0;
       border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(28, 51, 38, 0.14);
     }
     .shop-itinerant .trade-card img,
     .shop-itinerant .trade-card .empty-img { width: 100%; height: 100%; object-fit: cover; display: flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.4rem; }
@@ -311,12 +311,15 @@
     }
     .shop-itinerant .trade-solo-card {
       position: relative;
-      width: 100%;
-      height: 420px;
+      width: min(100%, 320px);
+      height: auto;
+      aspect-ratio: 3 / 4;
+      margin: 0 auto;
       overflow: hidden;
       border-radius: 18px;
       touch-action: pan-y;
       background: var(--accent-soft);
+      box-shadow: 0 12px 28px rgba(28, 51, 38, 0.14);
     }
     .shop-itinerant .trade-solo-card .trade-card {
       position: absolute;
@@ -346,7 +349,7 @@
     }
     .shop-itinerant .trade-dots span.is-on { background: var(--accent); }
     @media (max-width: 860px) {
-      .shop-itinerant .trade-solo-card { height: 360px; }
+      .shop-itinerant .trade-solo-card { width: min(100%, 280px); }
     }
     .trade-editor { display: grid; gap: 12px; }
     .trade-edit {
@@ -1078,6 +1081,7 @@
     }
     .auth-card h1 { font-size: 1.4rem; }
     .auth-form { display: flex; flex-direction: column; gap: 12px; }
+    .auth-form[hidden] { display: none; }
     .auth-form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 600; }
     .auth-form label[hidden] { display: none; }
     .auth-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
@@ -1271,7 +1275,7 @@
     table.admin-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     .admin-table th, .admin-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
     .admin-table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
-    .admin-table .actions { display: flex; gap: 6px; }
+    .admin-table .actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .admin-table .actions button { padding: 5px 10px; font-size: 0.8rem; }
     .handled-check { display: flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }
     .channel-pill { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark, var(--accent)); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -1818,7 +1822,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
-      margin: -56px 0 64px;
+      margin: 28px 0 64px;
       position: relative;
       z-index: 4;
     }
@@ -1864,7 +1868,7 @@
       width: 36px; height: 36px; border-radius: 50%; background: #1f3d2c; color: #fff;
       display: grid; place-items: center; font-weight: 700;
     }
-    .landing-section { padding: 8px 0 56px; scroll-margin-top: 88px; }
+    .landing-section { padding: 4px 0 32px; scroll-margin-top: 88px; }
     body.is-marketing button { border-radius: 999px; }
     body.is-marketing .auth-card h1 { font-family: var(--serif); font-weight: 600; }
     .landing-section h2 {
@@ -2103,12 +2107,127 @@
     .shop-preview-wrap > p { margin: 0 0 10px; }
     .shop-preview-frame {
       width: min(100%, 1180px);
+      max-width: 100%;
       margin: 0 auto;
       border: 1px solid var(--border);
       border-radius: 18px;
-      overflow: visible;
+      overflow: hidden;
       padding: 16px;
       font-family: Outfit, system-ui, sans-serif;
+    }
+    .shop-preview-frame .shop,
+    .shop-preview-frame .shop-layout,
+    .shop-preview-frame .catalog,
+    .shop-preview-frame .shop-banner { max-width: 100%; min-width: 0; }
+    .shop-preview-frame img { max-width: 100%; }
+    .hero-shots {
+      position: absolute;
+      inset: 18px;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-content: end;
+    }
+    .hero-shot {
+      margin: 0;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(20, 30, 22, 0.22);
+    }
+    .hero-shot img { display: block; width: 100%; height: 148px; object-fit: cover; }
+    .hero-shot figcaption {
+      padding: 8px 10px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .story-card figure img,
+    .story-card figure .shot {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .shot-metiers {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px;
+      background: #f6f1e8;
+    }
+    .shot-metiers span {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .shot-metiers img { width: 100%; height: 100%; object-fit: cover; }
+    .shot-metiers b {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.45);
+    }
+    .shot-shop {
+      height: 100%;
+      background: #f6f1e8;
+      padding: 10px;
+      display: grid;
+      grid-template-rows: 72px auto;
+      align-content: start;
+      gap: 8px;
+    }
+    .shot-shop .shot-banner {
+      border-radius: 10px;
+      background: center / cover no-repeat url("assets/hero-c.jpg");
+    }
+    .shot-shop .shot-products { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+    .shot-shop .shot-products i {
+      display: block;
+      height: 64px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid #e4d9c8;
+      font-style: normal;
+      padding: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    @media (max-width: 760px) {
+      .header-inner { padding: 10px 14px; gap: 8px 12px; }
+      .brand-mark { width: 44px; height: 44px; }
+      .brand-name { font-size: 1.35rem; }
+      .nav-links { width: 100%; margin-left: 0; justify-content: flex-start; }
+      .nav-links a { white-space: normal; }
+      .landing-inner { width: min(1180px, calc(100% - 28px)); }
+      .hero-copy { padding: 22px 16px 6px; }
+      .hero-copy h1 { font-size: 2rem; }
+      .hero-stage { min-height: 320px; }
+      .hero-shots { inset: 12px; grid-template-columns: 1fr 1fr; }
+      .hero-shot img { height: 110px; }
+      .perk-row { grid-template-columns: 1fr 1fr; }
+      .hero-actions .button-link,
+      .final-cta .button-link { white-space: normal; text-align: center; }
+      .final-cta { padding: 28px 16px; border-radius: 16px; }
+      .trade-edit { grid-template-columns: 72px minmax(0, 1fr); }
+      .trade-edit .form-actions { grid-column: 1 / -1; }
+      .trade-edit img, .trade-edit .empty-img { width: 72px; height: 90px; }
+      .opening-ranges label { min-width: 0; flex: 1 1 132px; }
+      .shop-preview-frame { padding: 8px; border-radius: 14px; }
+      .shop-preview-frame .shop-layout,
+      .shop-preview-frame .catalog { grid-template-columns: 1fr; }
+      .shop-hours { margin-left: 0; margin-right: 0; }
+      .catalog { grid-template-columns: minmax(0, 1fr); }
+      input, select, textarea { max-width: 100%; }
+      .shop-open-form input { min-width: 0; }
+      .price-card, .feature-card, .step-card, .story-card { min-width: 0; }
+      .admin-panel, .admin-layout, .shop { min-width: 0; max-width: 100%; }
     }
     .shop-preview-frame .shop.shop-journal .shop-hero,
     .shop-preview-frame .shop.shop-journal .shop-banner {
@@ -2120,13 +2239,349 @@
     .shop-preview-frame .multi-panel { right: auto; min-width: 220px; }
     .shop-preview-frame .product-card.is-filtered-out { display: none; }
     .shop-preview-frame .product-card button { pointer-events: none; }
+    .shop-preview-frame { container-type: inline-size; container-name: shopframe; }
+    @container shopframe (max-width: 860px) {
+      .shop-preview-frame .shop-layout,
+      .shop-preview-frame .catalog,
+      .shop-preview-frame .shop.shop-maison .catalog,
+      .shop-preview-frame .shop.shop-journal .catalog,
+      .shop-preview-frame .shop.shop-journal { grid-template-columns: 1fr; }
+      .shop-preview-frame .shop-identity { margin: -40px 8px 0; align-items: flex-start; }
+      .shop-preview-frame .shop-identity-text { padding-top: 52px; }
+      .shop-preview-frame .shop-banner,
+      .shop-preview-frame .shop.shop-maison .shop-banner,
+      .shop-preview-frame .shop.shop-journal .shop-banner,
+      .shop-preview-frame .shop.shop-bandes .shop-banner,
+      .shop-preview-frame .shop-itinerant .shop-banner { height: 200px; }
+      .shop-preview-frame .shop.shop-journal .shop-hours { grid-column: 1; min-width: 0; margin: 0 16px; }
+      .shop-preview-frame .shop.shop-journal .shop-about p { column-count: 1; }
+      .shop-preview-frame .shop-itinerant .shop-visit-grid { grid-template-columns: 1fr; }
+      .shop-preview-frame .shop-itinerant .trade-solo-card { width: min(100%, 280px); }
+      .shop-preview-frame .shop-hours { margin-left: 12px; margin-right: 12px; }
+    }
+    @media (max-width: 760px) {
+      .opening-day { flex-direction: column; align-items: stretch; gap: 8px; }
+      .opening-day .opening-toggle { min-width: 0; padding-bottom: 0; }
+      .opening-ranges { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .opening-ranges label { min-width: 0; }
+      .opening-ranges select { width: 100%; }
+      .stack-table, .stack-table tbody, .stack-table tr, .stack-table td { display: block; width: 100%; }
+      .stack-table thead { display: none; }
+      .stack-table tr { border: 1px solid var(--border); border-radius: 14px; margin: 0 0 10px; padding: 8px 10px; background: #fff; }
+      .stack-table td { border: 0; padding: 5px 2px; }
+      .stack-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 2px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .stack-table .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .stack-table .promo-input { width: 88px; }
+      .orders-table { min-width: 0; }
+      .orders-table tbody.order-group { display: block; border: 1px solid var(--border); border-radius: 14px; margin: 0 0 12px; overflow: hidden; background: #fff; }
+      .orders-table tbody.order-group tr { border: 0; border-radius: 0; margin: 0; }
+      .orders-table .status-select { width: 100%; min-width: 0; }
+      .orders-wrap { overflow-x: hidden; }
+      body.is-shop .nav-links,
+      body.is-marketing .nav-links { row-gap: 6px; }
+    }
+    .hero-band { overflow: visible; min-height: 0; }
+    .hero-pair {
+      display: grid;
+      gap: 12px;
+      padding: 22px 22px 22px 8px;
+      align-content: center;
+    }
+    .hero-pair figure,
+    .metier-gallery figure,
+    .metier-app {
+      margin: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 14px 36px rgba(28, 51, 38, 0.1);
+    }
+    .hero-pair img,
+    .metier-gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-pair figure:first-child img { aspect-ratio: 16 / 9; }
+    .hero-pair figcaption,
+    .metier-gallery figcaption {
+      padding: 8px 12px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .metier-block {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+      margin: 8px 0 56px;
+      scroll-margin-top: 96px;
+    }
+    .metier-block.is-flip { grid-template-columns: 1.15fr 0.85fr; align-items: center; }
+    .metier-block.is-flip .metier-copy { order: 2; }
+    .metier-copy h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+    .metier-copy p { margin: 0 0 12px; color: var(--muted); }
+    .metier-copy ul { margin: 0; padding: 0 0 0 18px; color: var(--ink); }
+    .metier-copy li { margin: 0 0 6px; }
+    .metier-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .metier-side { display: grid; gap: 10px; }
+    .metier-app img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      background: #f6f1e8;
+    }
+    @media (max-width: 980px) {
+      .metier-block.is-flip { grid-template-columns: 1fr; }
+      .metier-block.is-flip .metier-copy { order: 0; }
+      .hero-pair { padding: 8px 16px 22px; }
+    }
+    @media (max-width: 760px) {
+      .metier-gallery { grid-template-columns: 1fr; }
+    }
+    .hero-band { align-items: stretch; }
+    .hero-copy { justify-content: center; padding-top: 28px; padding-bottom: 28px; }
+    .hero-copy h1 { font-size: clamp(2rem, 4vw, 3.1rem); margin-bottom: 12px; }
+    .hero-copy .lead { margin-bottom: 18px; }
+    .hero-actions { margin-bottom: 0; }
+    .hero-product {
+      display: grid;
+      align-content: center;
+      gap: 10px;
+      padding: 18px 22px 18px 8px;
+    }
+    .metier-reel {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #1f3d2c;
+      touch-action: pan-y;
+    }
+    .metier-slide {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      opacity: 0;
+      transition: opacity 0.55s ease;
+    }
+    .metier-slide.is-on { opacity: 1; }
+    .metier-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+    }
+    .metier-dots {
+      position: absolute;
+      right: 12px;
+      bottom: 16px;
+      z-index: 2;
+      display: flex;
+      gap: 6px;
+    }
+    .metier-dots button {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+    }
+    .metier-dots button.is-on { background: #fff; }
+    .metier-dots button:hover { background: #fff; }
+    @media (prefers-reduced-motion: reduce) {
+      .metier-slide { transition: none; }
+    }
+    .hero-ticket {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .hero-ticket p { margin: 0; color: var(--muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .hero-ticket strong { display: block; margin-top: 4px; font-size: 1rem; }
+    .hero-ticket span { display: block; color: var(--muted); font-size: 0.86rem; }
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto 28px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .proof-strip div { padding: 14px 16px; border-right: 1px solid var(--border); }
+    .proof-strip div:last-child { border-right: 0; }
+    .proof-strip strong { display: block; font-size: 0.95rem; }
+    .proof-strip span { color: var(--muted); font-size: 0.8rem; }
+    .flow-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .flow-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .flow-card h3 { margin: 10px 0 6px; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
+    .flow-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .app-shot {
+      background: #f6f1e8;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .app-shot-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .app-shot-body { padding: 10px; display: grid; gap: 8px; }
+    .app-shot .product-card { padding: 8px; gap: 4px; border-radius: 12px; box-shadow: none; }
+    .app-shot .product-card img { aspect-ratio: 16 / 10; border-radius: 10px; }
+    .app-shot .product-card h3 { font-size: 1rem; }
+    .app-shot .product-price { margin: 0; font-size: 0.85rem; }
+    .app-shot .product-card button { margin: 0; padding: 6px 10px; font-size: 0.78rem; }
+    .app-shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .app-shot .cart-box, .app-shot .order-card, .app-shot .cal-day-slot {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: none;
+      min-height: 0;
+    }
+    .app-shot .cart-box strong, .app-shot .order-card strong { font-size: 0.82rem; }
+    .app-shot .cart-line, .app-shot .stock-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+    .app-shot .stock-line span, .app-shot .cart-line span { white-space: nowrap; }
+    .app-shot .cal-day { grid-template-columns: 1fr; gap: 8px; margin: 0; }
+    .app-shot .cal-day-head strong { font-size: 0.95rem; white-space: nowrap; }
+    .app-shot .cal-day-slot button { margin-top: 4px; padding: 6px 8px; font-size: 0.72rem; }
+    .app-shot label { display: grid; gap: 3px; font-size: 0.75rem; color: var(--muted); }
+    .app-shot select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+    .app-shot-banner {
+      display: block;
+      width: 100%;
+      height: 72px;
+      object-fit: cover;
+      object-position: center 30%;
+      border-radius: 10px;
+    }
+    .app-shot .product-card img.is-left { object-position: 20% center; }
+    .app-shot .product-card img.is-right { object-position: 80% center; }
+    .app-order {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: grid;
+      gap: 4px;
+      font-size: 0.78rem;
+    }
+    .app-order strong { font-size: 0.84rem; }
+    .app-order span { color: var(--muted); }
+    .app-stock {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .app-stock div {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      text-align: center;
+    }
+    .app-stock span { display: block; color: var(--muted); font-size: 0.68rem; }
+    .app-stock b { font-size: 0.82rem; }
+    .app-shot .status-select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      background: #fff;
+      font: inherit;
+    }
+    .compare {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+    .compare th, .compare td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .compare th { background: #f6f1e8; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .compare tr:last-child td { border-bottom: 0; }
+    .metier-block { margin-bottom: 28px; }
+    .metier-gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .metier-gallery img { aspect-ratio: 4 / 3; }
+    @media (max-width: 980px) {
+      .proof-strip, .flow-grid { grid-template-columns: 1fr 1fr; }
+      .metier-gallery { grid-template-columns: 1fr 1fr; }
+      .hero-product { padding: 8px 16px 18px; }
+    }
+    @media (max-width: 760px) {
+      .proof-strip, .flow-grid { grid-template-columns: 1fr; }
+      .proof-strip div { border-right: 0; border-bottom: 1px solid var(--border); }
+      .compare { display: block; overflow-x: auto; }
+    }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand site-title" href="#/">
-        <img class="brand-mark" src="assets/logo-comptoir.jpg" alt="Comptoir+" />
+        <img class="brand-mark" src="assets/logo-comptoir.png" alt="Comptoir+" />
         <span class="brand-text">
           <span class="brand-name">Comptoir<span class="plus">+</span></span>
           <span class="brand-tag">La boutique en ligne des artisans</span>
@@ -2197,6 +2652,10 @@
     function isAdminArea() {
       const section = routeParts()[0];
       return section === 'admin' || section === 'inscription';
+    }
+
+    function artisanHomeHash() {
+      return profile?.platform ? '#/admin/comptoir' : '#/admin/dashboard';
     }
 
     function clientForRoute() {
@@ -3026,7 +3485,7 @@ function qrMatrix(text) {
     async function downloadShopPoster({ url, name, logoUrl, slug }) {
       const matrix = qrMatrix(url);
       const [brand, artisan] = await Promise.all([
-        loadPosterImage(new URL('assets/logo-comptoir.jpg', window.location.href).href),
+        loadPosterImage(new URL('assets/logo-comptoir.png', window.location.href).href),
         loadPosterImage(logoUrl),
       ]);
       if (document.fonts?.ready) await document.fonts.ready;
@@ -4257,7 +4716,7 @@ function qrMatrix(text) {
           sessionStorage.removeItem('cc-recovery');
           toast('✅ Mot de passe mis à jour');
           await releaseAction(button, started);
-          if (space === 'admin') location.hash = '#/admin/dashboard';
+          if (space === 'admin') location.hash = artisanHomeHash();
           else {
             const slug = currentShopSlug();
             location.hash = slug ? `#/boutique/${encodeURIComponent(slug)}/compte` : '#/';
@@ -4289,7 +4748,7 @@ function qrMatrix(text) {
     }
 
     const COMPTOIR_TITLE = 'Comptoir+ — La boutique en ligne des artisans de l’agroalimentaire';
-    const COMPTOIR_ICON = 'assets/logo-comptoir.jpg';
+    const COMPTOIR_ICON = 'assets/logo-comptoir.png';
 
     function setTabIcon(href) {
       document.querySelectorAll('link[rel="icon"]').forEach((node) => node.remove());
@@ -4352,12 +4811,12 @@ function qrMatrix(text) {
         : '';
       let html = '';
       if (session) {
-        const artisan = isAdminArea() && profile?.role === 'admin';
+        const artisan = isAdminArea() && profile?.role === 'admin' && !profile?.platform;
         if (artisan) ensureArtisanName();
-        const who = artisan ? (artisanDisplayName() || 'Ma boutique') : accountLabel(session.user);
+        const who = profile?.platform ? 'Comptoir+' : artisan ? (artisanDisplayName() || 'Ma boutique') : accountLabel(session.user);
         html = `
           <span class="user-badge">👤 ${escapeHtml(who)}</span>
-          ${profile?.role === 'admin' ? '<a href="#/admin/dashboard">🛠️ Mon espace pro</a>' : accountLink.replace('Mon compte', 'Mes commandes').replace('<a ', '<a class="nav-cta" ')}
+          ${profile?.platform ? '<a href="#/admin/comptoir">KPI</a>' : profile?.role === 'admin' ? '<a href="#/admin/dashboard">🛠️ Mon espace pro</a>' : accountLink.replace('Mon compte', 'Mes commandes').replace('<a ', '<a class="nav-cta" ')}
           ${!isAdminArea() ? '<a href="#/admin">Espace commerçant</a>' : ''}
           ${!shopSlug && profile?.role !== 'admin' ? '<a href="#/inscription">Activer ma boutique</a>' : ''}
           <a href="#" id="logout-btn">Déconnexion</a>
@@ -4383,13 +4842,29 @@ function qrMatrix(text) {
       document.body.classList.toggle('is-admin', isAdminArea());
       const title = document.querySelector('.site-title');
       if (title) {
-        const href = isAdminArea() && session && profile?.role === 'admin'
+        const href = isAdminArea() && session && profile?.platform
+          ? '#/admin/comptoir'
+          : isAdminArea() && session && profile?.role === 'admin'
           ? '#/admin/dashboard'
           : (shopSlug ? `#/boutique/${encodeURIComponent(shopSlug)}` : '#/');
         title.setAttribute('href', href);
       }
       const btn = document.getElementById('logout-btn');
       if (btn) btn.addEventListener('click', (e) => { e.preventDefault(); signOut(shopSlug); });
+      navLinks.querySelector('a[href="#/"]')?.addEventListener('click', (event) => {
+        if (location.hash && location.hash !== '#/' && location.hash !== '#') return;
+        event.preventDefault();
+        window.scrollTo(0, 0);
+      });
+      const brand = document.querySelector('.site-title');
+      if (brand) {
+        brand.onclick = (event) => {
+          const href = brand.getAttribute('href') || '';
+          if (href !== '#/' || (location.hash && location.hash !== '#/' && location.hash !== '#')) return;
+          event.preventDefault();
+          window.scrollTo(0, 0);
+        };
+      }
     }
 
     function watchAuth(client) {
@@ -4475,9 +4950,9 @@ function qrMatrix(text) {
       }
       legalArticle('Conditions d’abonnement', [
         { h: 'Le service', body: `<p>Comptoir+ met à disposition de l’artisan une boutique click and collect : catalogue, créneaux de retrait, commandes, carnet clients et messages. Comptoir+ n’est pas le vendeur des produits. L’artisan fixe ses prix, ses stocks, ses allergènes et ses conditions de vente.</p>` },
-        { h: 'Prix', body: `<p>L’ouverture est un abonnement de ${escapeHtml(planLabel())}, au tarif affiché lors de l’inscription, payable d’avance. Comptoir+ ne prend pas de commission sur les commandes des clients. L’argent d’un paiement par carte est encaissé sur le compte Stripe de l’artisan. Les e-mails et les SMS passent par le compte Brevo de l’artisan, à sa charge.</p>` },
+        { h: 'Prix', body: `<p>L’ouverture est un abonnement de ${escapeHtml(planLabel())}, au tarif affiché lors de l’inscription, payable d’avance puis chaque mois. Comptoir+ ne prend pas de commission sur les commandes des clients. L’argent d’un paiement par carte est encaissé sur le compte Stripe de l’artisan. Les e-mails et les SMS passent par le compte Brevo de l’artisan, à sa charge.</p>` },
         { h: 'Obligations de l’artisan', body: `<p>L’artisan publie une identité exacte (nom, adresse, SIRET) et désigne son médiateur de la consommation. Il décrit les allergènes des aliments. Il n’écrit qu’aux personnes qui ont accepté le canal utilisé.</p>` },
-        { h: 'Fin de l’abonnement', body: `<p>L’artisan peut arrêter l’abonnement en écrivant à ${mail}. L’accès reste ouvert jusqu’à la fin de la période déjà payée. Les commandes déjà enregistrées restent consultables le temps de les honorer.</p>` },
+        { h: 'Fin de l’abonnement', body: `<p>L’artisan peut arrêter l’abonnement depuis Ma boutique, dans son espace. L’arrêt ferme la boutique : elle n’est plus visible, et l’espace artisan ne permet plus de la gérer. Les prélèvements suivants s’arrêtent. Les commandes déjà enregistrées restent conservées.</p>` },
         { h: 'Responsabilité', body: `<p>JaySolution fournit l’outil. La responsabilité liée à l’abonnement est limitée au montant payé pendant les douze derniers mois, sauf faute lourde, dol ou dommage corporel.</p><p>Le droit français s’applique. Pour un artisan professionnel, le tribunal compétent est celui du ressort de ${escapeHtml(PUBLISHER.address)}, sous réserve des règles impératives.</p>` },
       ]);
     }
@@ -4600,6 +5075,10 @@ function qrMatrix(text) {
       }
       const stripeFlag = new URLSearchParams(location.search).get('stripe');
       if ((stripeFlag === 'retour' || stripeFlag === 'refresh') && !(parts[0] === 'admin' && parts[1] === 'dashboard')) {
+        if (session && profile?.platform) {
+          location.hash = '#/admin/comptoir';
+          return;
+        }
         if (session && profile?.role === 'admin') {
           location.hash = '#/admin/dashboard';
           return;
@@ -4629,6 +5108,7 @@ function qrMatrix(text) {
         else if (parts[0] === 'compte') await renderHome();
         else if (parts[0] === 'admin' && parts[1] === 'atelier') await renderAtelier();
         else if (parts[0] === 'admin' && parts[1] === 'dashboard') await renderAdminDashboard();
+        else if (parts[0] === 'admin' && parts[1] === 'comptoir') await renderPlatformAdmin();
         else if (parts[0] === 'admin') await renderAdminAuth();
         else if (publicShopSlugFromUrl()) location.hash = `#/boutique/${encodeURIComponent(publicShopSlugFromUrl())}`;
         else if (!parts[0] || marketing.includes(parts[0])) await renderHome(parts[0]);
@@ -4645,111 +5125,184 @@ function qrMatrix(text) {
         <section class="landing">
           <div class="hero-band">
             <div class="hero-copy">
-              <p class="eyebrow">Click &amp; collect · Artisans · Produits du terroir</p>
-              <h1>Votre comptoir, en ligne. À votre image.</h1>
+              <p class="eyebrow">Boutique en ligne · Click &amp; collect</p>
+              <h1>Boutique en ligne et click &amp; collect.</h1>
               <p class="lead">
-                Comptoir+ est la boutique click &amp; collect des artisans de l’agroalimentaire.
-                Vous choisissez les couleurs, les photos et l’histoire. Vos clients commandent, puis viennent retirer.
+                Vos clients commandent sur votre site, choisissent un créneau, et viennent retirer.
+                La commande arrive dans votre espace, avec le nom, les articles et l’heure.
+                Pour l’artisan en boutique, et pour l’artisan itinérant.
               </p>
               <div class="hero-actions">
                 <a class="button-link" href="#/inscription">Créer ma boutique →</a>
-                <a class="button-link ghost" href="#/fonctionnalites">▶ Voir comment ça marche</a>
-              </div>
-              <div class="perk-row">
-                <div class="perk"><span class="perk-ico">🛒</span><span>Boutique à votre image</span></div>
-                <div class="perk"><span class="perk-ico">🧀</span><span>Catalogue, prix et photos</span></div>
-                <div class="perk"><span class="perk-ico">⏱</span><span>Créneaux de retrait</span></div>
-                <div class="perk"><span class="perk-ico">🔗</span><span>Un lien rien qu’à vous</span></div>
+                <a class="button-link ghost" href="#/fonctionnalites">▶ Voir ce que ça contient</a>
               </div>
             </div>
-            <div class="hero-stage" aria-hidden="true">
-              <div class="hero-scene">
-                <div class="scene-wood"></div>
-                <div class="scene-shelf"></div>
-                <div class="scene-jars"><i></i><i></i><i></i><i></i></div>
-                <div class="scene-crate"></div>
-                <div class="scene-person"><div class="scene-head"></div><div class="scene-body"><div class="scene-apron"></div></div></div>
-                <div class="scene-tablet"></div>
-                <div class="scene-counter"></div>
-              </div>
-              <img class="hero-photo" src="assets/hero-c.jpg" alt="" />
-              <div class="phone-mock">
-                <div class="phone-notch"></div>
-                <div class="phone-brand">Comptoir+</div>
-                <div class="phone-search">Rechercher un produit…</div>
-                <div class="phone-cats">
-                  <span><i>🍅</i>Fruits</span>
-                  <span><i>🧀</i>Crèmerie</span>
-                  <span><i>🫙</i>Épicerie</span>
-                  <span><i>🥖</i>Four</span>
-                </div>
-                <div class="phone-grid">
-                  <div class="phone-item">
-                    <span class="pic pic-tomato"></span>
-                    <p>Tomates</p><small>4,50 € / kg</small>
-                    <button type="button">Ajouter</button>
-                  </div>
-                  <div class="phone-item">
-                    <span class="pic pic-cheese"></span>
-                    <p>Fromage de chèvre</p><small>3,80 € / pièce</small>
-                    <button type="button">Ajouter</button>
-                  </div>
+            <div class="hero-product">
+              <div class="metier-reel" id="metier-reel">
+                <figure class="metier-slide is-on">
+                  <img src="assets/photo-boucherie.jpg" alt="Boucher derrière son comptoir" />
+                </figure>
+                <figure class="metier-slide">
+                  <img src="assets/photo-fromagerie.jpg" alt="Fromager dans sa fromagerie" />
+                </figure>
+                <figure class="metier-slide">
+                  <img src="assets/photo-epicerie.jpg" alt="Épicier fin devant ses bocaux" />
+                </figure>
+                <figure class="metier-slide">
+                  <img src="assets/photo-camion-pizza.jpg" alt="Camion à pizza d’un artisan itinérant" />
+                </figure>
+                <figure class="metier-slide">
+                  <img src="assets/photo-maraicher.jpg" alt="Maraîcher à son étal de légumes" />
+                </figure>
+                <div class="metier-dots" role="tablist" aria-label="Métiers">
+                  <button type="button" class="is-on" aria-label="Boucher"></button>
+                  <button type="button" aria-label="Fromager"></button>
+                  <button type="button" aria-label="Épicerie fine"></button>
+                  <button type="button" aria-label="Camion à pizza"></button>
+                  <button type="button" aria-label="Maraîcher"></button>
                 </div>
               </div>
-              <div class="order-pop">
-                <strong>Nouvelle commande #1247</strong>
-                <span class="ago">Il y a 2 min</span>
-                <ul>
-                  <li>Visible dans votre espace</li>
-                  <li>Retrait au comptoir</li>
-                  <li>Créneau choisi</li>
-                </ul>
+              <div class="hero-ticket" id="metier-ticket">
+                <p>Commande en ligne</p>
+                <strong>Martin · samedi 10 h</strong>
+                <span>Côte de bœuf · 1,2 kg</span>
+                <span>Retrait au comptoir</span>
               </div>
             </div>
           </div>
 
+          <div class="proof-strip">
+            <div><strong>${formatPrice(MERCHANT_PLAN.priceCents)} TTC / mois</strong><span>Un prix fixe, sans commission</span></div>
+            <div><strong>0 % de commission</strong><span>Vos ventes restent vos ventes</span></div>
+            <div><strong>Votre lien</strong><span>Une boutique à votre nom</span></div>
+            <div><strong>Deux métiers</strong><span>Boutique fixe ou itinérant</span></div>
+          </div>
+
           <div class="landing-inner">
-            <div class="story-grid">
-              <article class="story-card">
-                <figure><div class="mock mock-laptop"><div class="mock-screen"><b>La boutique</b><span></span><span></span><span></span><span></span></div></div></figure>
-                <h3>Une boutique à votre image</h3>
-                <p>Couleurs, bannière, logo et histoire : la vitrine ressemble à votre atelier, pas à une marketplace.</p>
-              </article>
-              <article class="story-card">
-                <figure>
-                  <div class="mock mock-pos">
-                    <header>Commandes en ligne <span class="live">● En direct</span></header>
-                    <ul>
-                      <li><span>#1247</span><span>3 articles</span></li>
-                      <li><span>#1246</span><span>2 articles</span></li>
-                      <li><span>#1245</span><span>1 article</span></li>
-                    </ul>
-                  </div>
-                </figure>
-                <h3>Vos commandes, au clair</h3>
-                <p>Chaque commande apparaît dans votre espace. Vous préparez le retrait comme au comptoir.</p>
-              </article>
-              <article class="story-card">
-                <figure><div class="mock mock-bag"><div class="bag">Comptoir+</div></div></figure>
-                <h3>Retrait au comptoir</h3>
-                <p>Le client choisit un créneau. Vous préparez la commande. Il vient la chercher chez vous.</p>
-              </article>
-              <article class="story-card">
-                <figure>
-                  <div class="mock mock-phone">
-                    <div class="sheet">
-                      <div class="ok">✓</div>
-                      <b>Créneau choisi</b>
-                      <span>Samedi 10 h, au comptoir.</span>
+            <section class="landing-section" id="section-fonctionnalites">
+              <h2>Commander. Préparer. Retirer.</h2>
+              <p class="section-lead">Le client commande en ligne. Vous voyez la commande, le créneau et les articles. Il vient chercher au retrait.</p>
+              <div class="flow-grid">
+                <article class="flow-card">
+                  <div class="app-shot" aria-hidden="true">
+                    <div class="app-shot-bar"><span>Boucherie Martin</span><span>Au comptoir</span></div>
+                    <div class="app-shot-body">
+                      <div class="app-shot-grid">
+                        <article class="product-card">
+                          <img src="assets/photo-cote-boeuf.jpg" alt="" />
+                          <h3>Côte de bœuf</h3>
+                          <p class="product-price">28,00 €/kg</p>
+                          <button type="button">Ajouter</button>
+                        </article>
+                        <article class="product-card">
+                          <img src="assets/photo-poulet.jpg" alt="" />
+                          <h3>Poulet fermier</h3>
+                          <p class="product-price">12,50 €</p>
+                          <button type="button">Ajouter</button>
+                        </article>
+                      </div>
+                      <div class="cart-box">
+                        <strong>Votre panier</strong>
+                        <div class="cart-line"><span>Côte de bœuf · 1,2 kg</span><b>33,60 €</b></div>
+                        <div class="cart-line"><span>Poulet fermier</span><b>12,50 €</b></div>
+                      </div>
                     </div>
                   </div>
+                  <h3>Le client commande</h3>
+                  <p>Il ouvre la boutique de la boucherie, ajoute les produits au panier, puis choisit son créneau.</p>
+                </article>
+                <article class="flow-card">
+                  <div class="app-shot" aria-hidden="true">
+                    <div class="app-shot-bar"><span>Espace artisan</span><span>Commandes</span></div>
+                    <div class="app-shot-body">
+                      <div class="app-order">
+                        <strong>CC-1842 · Martin</strong>
+                        <span>Retrait samedi 10 h</span>
+                        <span>Côte de bœuf · 1,2 kg</span>
+                        <span>Poulet fermier · 1</span>
+                        <strong>46,10 €</strong>
+                      </div>
+                      <div class="app-stock">
+                        <div><span>En stock</span><b>4 kg</b></div>
+                        <div><span>Commandé</span><b>1,2 kg</b></div>
+                        <div><span>Il restera</span><b>2,8 kg</b></div>
+                      </div>
+                      <select class="status-select" disabled aria-label="Statut">
+                        <option>En attente</option>
+                      </select>
+                    </div>
+                  </div>
+                  <h3>Vous préparez</h3>
+                  <p>Dans Commandes, vous voyez le client, les articles, l’heure de retrait, et le stock : En stock, Commandé, Il restera.</p>
+                </article>
+                <article class="flow-card">
+                  <div class="app-shot" aria-hidden="true">
+                    <div class="app-shot-bar"><span>Boucherie Martin</span><span>Mes commandes</span></div>
+                    <div class="app-shot-body">
+                      <label>Jour de retrait
+                        <select disabled><option>Samedi 10 janvier</option></select>
+                      </label>
+                      <label>Créneau
+                        <select disabled><option>10 h</option></select>
+                      </label>
+                      <div class="order-card">
+                        <div class="order-top">
+                          <strong>Commande n° CC-1842</strong>
+                          <span class="status-badge">Confirmée</span>
+                        </div>
+                        <p>Côte de bœuf · 1,2 kg, Poulet fermier</p>
+                        <p><strong>Retrait : samedi 10 janvier · 10 h</strong></p>
+                        <p>Au comptoir de la boucherie</p>
+                      </div>
+                    </div>
+                  </div>
+                  <h3>Il vient retirer</h3>
+                  <p>Le client choisit samedi 10 h. Il retrouve sa commande, puis vient la chercher au comptoir à cette heure.</p>
+                </article>
+              </div>
+            </section>
+            <section class="landing-section" id="section-boutique">
+              <h2>Deux métiers, deux réglages</h2>
+              <p class="section-lead">La boutique en ligne et le click &amp; collect sont les mêmes. Le retrait, lui, suit votre façon de travailler.</p>
+              <div class="metier-gallery">
+                <figure>
+                  <img src="assets/photo-boucherie.jpg" alt="Boucher derrière son comptoir" />
+                  <figcaption>Boucherie</figcaption>
                 </figure>
-                <h3>Il vient récupérer</h3>
-                <p>Le client choisit un créneau parmi ceux que vous avez définis, puis il vient chercher sa commande au comptoir.</p>
-              </article>
-            </div>
+                <figure>
+                  <img src="assets/photo-fromagerie.jpg" alt="Fromager dans sa fromagerie" />
+                  <figcaption>Fromagerie</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/photo-epicerie.jpg" alt="Épicier fin devant ses bocaux" />
+                  <figcaption>Épicerie fine</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/photo-camion-pizza.jpg" alt="Camion à pizza d’un artisan itinérant" />
+                  <figcaption>Camion à pizza</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/photo-maraicher.jpg" alt="Maraîcher à son étal de légumes" />
+                  <figcaption>Maraîcher</figcaption>
+                </figure>
+              </div>
+            </section>
 
-          <section class="landing-section" id="section-solution">
+            <section class="landing-section" id="section-pour-qui">
+              <h2>Ce qui change selon le métier</h2>
+              <table class="compare">
+                <thead><tr><th></th><th>Artisan en boutique</th><th>Artisan itinérant</th></tr></thead>
+                <tbody>
+                  <tr><td>Pour qui</td><td>Boucher, fromager, primeur, boulanger</td><td>Marché, stand, camion</td></tr>
+                  <tr><td>Le site</td><td>Catalogue, horaires, histoire, à votre nom</td><td>Présentation, métiers en cartes photo, horaires</td></tr>
+                  <tr><td>Le créneau</td><td>Selon vos horaires de retrait</td><td>Selon vos horaires, le pas des créneaux et le temps de préparation</td></tr>
+                  <tr><td>La capacité</td><td>Stock suivi : En stock, Commandé, Il restera</td><td>Pièces possibles en même temps, affichées sur chaque créneau</td></tr>
+                  <tr><td>Le retrait</td><td>Au comptoir, à l’heure choisie</td><td>Sur place, à l’heure choisie</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section class="landing-section" id="section-solution">
             <h2>Comment ça fonctionne</h2>
             <p class="section-lead">Un parcours autonome : vous créez votre compte, vous réglez l’abonnement, votre boutique est en ligne.</p>
             <div class="steps">
@@ -4771,44 +5324,6 @@ function qrMatrix(text) {
             </div>
           </section>
 
-          <section class="landing-section" id="section-fonctionnalites">
-            <h2>Ce que contient la solution</h2>
-            <p class="section-lead">Une vitrine à votre nom, un catalogue, des commandes à retirer. Rien d’autre.</p>
-            <div class="features">
-              <article class="feature-card">
-                <h3>Vitrine personnalisable</h3>
-                <p>Ambiance, bannière, logo, texte « à propos ». Chaque artisan a sa boutique, isolée des autres.</p>
-              </article>
-              <article class="feature-card">
-                <h3>Catalogue de vos produits</h3>
-                <p>Photos, prix, catégories, disponibilités. Fromage, pain, légumes, plats : vous décidez de ce qui est en ligne.</p>
-              </article>
-              <article class="feature-card">
-                <h3>Commande et retrait</h3>
-                <p>Panier et créneau de retrait. Le client choisit un horaire, puis vient chercher sa commande. Vous la voyez dans votre espace.</p>
-              </article>
-            </div>
-          </section>
-
-          <section class="landing-section" id="section-pour-qui">
-            <h2>Pour qui ?</h2>
-            <p class="section-lead">Pour les artisans et producteurs de l’agroalimentaire qui veulent leur propre site, sans marketplace.</p>
-            <div class="features">
-              <article class="feature-card">
-                <h3>Boulangers, fromagers, maraîchers</h3>
-                <p>Un lien à coller sur Google Business, votre site ou vos réseaux. Vos clients n’atterrissent que chez vous.</p>
-              </article>
-              <article class="feature-card">
-                <h3>Traiteurs, épiciers, producteurs</h3>
-                <p>Vous racontez votre atelier, vous montrez vos produits, vous fixez les horaires de retrait.</p>
-              </article>
-              <article class="feature-card">
-                <h3>Ouverture autonome</h3>
-                <p>Inscription, paiement, boutique en ligne : vous n’attendez pas une mise en service.</p>
-              </article>
-            </div>
-          </section>
-
           <section class="landing-section" id="section-tarifs">
             <h2>Un tarif simple, sans intermédiaire</h2>
             <p class="section-lead">Vous ouvrez et gérez votre boutique vous-même. L’abonnement active l’espace commerçant immédiatement après paiement.</p>
@@ -4818,6 +5333,7 @@ function qrMatrix(text) {
                 <p class="amount">${formatPrice(MERCHANT_PLAN.priceCents)} <span>TTC / mois</span></p>
                 <ul class="price-list">
                   <li>✅ Boutique en ligne à votre nom</li>
+                  <li>✅ Click &amp; collect pour la boutique ou l’itinérant</li>
                   <li>✅ Lien public unique (Google Business)</li>
                   <li>✅ Catalogue, panier et créneaux de retrait</li>
                   <li>✅ Espace artisan (produits, commandes, apparence)</li>
@@ -4854,6 +5370,10 @@ function qrMatrix(text) {
                 <summary>Les clients doivent-ils payer pour commander ?</summary>
                 <p>L’abonnement concerne uniquement l’artisan. Quand le paiement par carte est activé, vos clients paient sur votre compte Stripe : l’argent arrive chez vous, et Comptoir+ ne prend pas de commission. Sinon, le règlement se fait au retrait.</p>
               </details>
+              <details>
+                <summary>L’abonnement est-il prélevé chaque mois ?</summary>
+                <p>Le tarif est de ${price} par mois. Quand le paiement par carte de l’abonnement est activé, ce montant est prélevé chaque mois. Vous pouvez arrêter l’abonnement depuis Ma boutique. La boutique se ferme alors, et l’accès est retiré.</p>
+              </details>
             </div>
           </section>
 
@@ -4875,11 +5395,62 @@ function qrMatrix(text) {
         </section>
       `;
 
+      bindMetierReel();
       if (section) {
         requestAnimationFrame(() => {
           document.getElementById(`section-${section}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
+      } else {
+        window.scrollTo(0, 0);
       }
+    }
+
+    function bindMetierReel() {
+      const root = document.getElementById('metier-reel');
+      if (!root) return;
+      const slides = [...root.querySelectorAll('.metier-slide')];
+      const dots = [...root.querySelectorAll('.metier-dots button')];
+      const ticket = document.getElementById('metier-ticket');
+      const lines = [
+        ['Martin · samedi 10 h', 'Côte de bœuf · 1,2 kg', 'Retrait au comptoir'],
+        ['Léa · vendredi 17 h', 'Comté 18 mois · 250 g', 'Retrait au comptoir'],
+        ['Nora · jeudi 11 h', 'Huile d’olive · 50 cl', 'Retrait en boutique'],
+        ['Karim · samedi 19 h', 'Pizza du soir · 1', 'Retrait au camion'],
+        ['Inès · mercredi 9 h', 'Panier de saison', 'Retrait au marché']
+      ];
+      let index = 0;
+      let timer = 0;
+      const show = (next) => {
+        index = (next + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle('is-on', i === index));
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('is-on', i === index);
+          dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+        });
+        if (!ticket) return;
+        const [who, item, where] = lines[index];
+        ticket.querySelector('strong').textContent = who;
+        const spans = ticket.querySelectorAll('span');
+        spans[0].textContent = item;
+        spans[1].textContent = where;
+      };
+      const start = () => {
+        clearInterval(timer);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        timer = setInterval(() => show(index + 1), 5000);
+      };
+      dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
+      root.addEventListener('mouseenter', () => clearInterval(timer));
+      root.addEventListener('mouseleave', start);
+      let startX = 0;
+      root.addEventListener('pointerdown', (event) => { startX = event.clientX; });
+      root.addEventListener('pointerup', (event) => {
+        const delta = event.clientX - startX;
+        if (Math.abs(delta) < 40) return;
+        show(index + (delta < 0 ? 1 : -1));
+        start();
+      });
+      start();
     }
 
     function signupReturnUrl() {
@@ -5892,6 +6463,7 @@ function qrMatrix(text) {
 
     // ---------- Portail admin : connexion / inscription ----------
     async function renderAdminAuth() {
+      if (session && profile?.platform) { location.hash = '#/admin/comptoir'; return; }
       if (session && profile?.role === 'admin') { location.hash = '#/admin/dashboard'; return; }
       const signupMode = await merchantSignupMode();
       if (session && profile?.role !== 'admin') {
@@ -5940,7 +6512,7 @@ function qrMatrix(text) {
         const started = markAction(submit, 'Connexion…');
         try {
           await signIn(email, password);
-          location.hash = '#/admin/dashboard';
+          location.hash = artisanHomeHash();
         } catch (err) {
           await releaseAction(submit, started, 'Se connecter');
           alert('⚠️ ' + err.message);
@@ -6186,6 +6758,7 @@ function qrMatrix(text) {
 
     async function renderAtelier() {
       if (!session) { location.hash = '#/admin'; return; }
+      if (profile?.platform) { location.hash = '#/admin/comptoir'; return; }
       if (!profile || profile.role !== 'admin') {
         app.innerHTML = `<div class="auth-card"><h1>Accès refusé</h1><p>Ce compte n’est pas un compte commerçant.</p></div>`;
         return;
@@ -6373,10 +6946,168 @@ function qrMatrix(text) {
       atelierTimer = setInterval(() => { paintClock(); refresh(); }, 4000);
     }
 
+    async function renderPlatformAdmin() {
+      if (!session) { location.hash = '#/admin'; return; }
+      if (!profile?.platform) {
+        location.hash = profile?.role === 'admin' ? '#/admin/dashboard' : '#/';
+        return;
+      }
+      app.innerHTML = '<p class="loading">Chargement…</p>';
+      let data;
+      try {
+        data = await callFunction('platform-admin', { action: 'overview' });
+      } catch (err) {
+        const message = err.message === 'Failed to fetch'
+          ? 'L’espace Comptoir+ n’est pas encore joignable.'
+          : err.message;
+        app.innerHTML = `<p class="error">⚠️ ${escapeHtml(message)}</p>`;
+        return;
+      }
+      const kpi = data.kpi || {};
+      const statusLabel = { actif: 'Actif', arrete: 'Arrêté', masque: 'Masqué', 'sans-abonnement': 'Sans abonnement' };
+      const rows = (data.accounts || []).map((account) => `
+        <tr>
+          <td data-label="Boutique"><strong>${escapeHtml(account.name)}</strong><br><span class="home-hint">${escapeHtml(account.slug)}</span></td>
+          <td data-label="Compte">${escapeHtml(account.email || '—')}</td>
+          <td data-label="Métier">${account.kind === 'itinerant' ? 'Itinérant' : 'Boutique'}</td>
+          <td data-label="Abonnement">${escapeHtml(statusLabel[account.status] || account.status)}${account.provider === 'simulated' ? ' · test' : account.provider === 'stripe' ? ' · carte' : ''}</td>
+          <td data-label="Tarif">${formatPrice(account.priceCents || MERCHANT_PLAN.priceCents)}</td>
+          <td class="actions" data-label="Action">
+            <button type="button" class="secondary" data-edit="${escapeHtml(account.shopId)}">Modifier</button>
+            ${account.self ? '' : account.status === 'arrete'
+              ? `<button type="button" class="secondary" data-reopen="${escapeHtml(account.shopId)}">Rouvrir</button>`
+              : `<button type="button" class="secondary" data-close="${escapeHtml(account.shopId)}">Fermer</button>`}
+            ${account.self ? '' : `<button type="button" class="secondary" data-delete="${escapeHtml(account.shopId)}">Supprimer</button>`}
+          </td>
+        </tr>
+      `).join('');
+      app.innerHTML = `
+        <div class="section-title">
+          <h1>Comptes Comptoir+</h1>
+        </div>
+        <p class="section-lead">Les clients indiqués ici sont les artisans abonnés. Les clients de chaque boutique restent dans le carnet de l’artisan. Le revenu compte uniquement les abonnements payés par carte.</p>
+        <div class="kpi-row">
+          <article class="kpi-card"><span>Artisans actifs</span><strong>${Number(kpi.actifs) || 0}</strong></article>
+          <article class="kpi-card"><span>Abonnements par carte</span><strong>${Number(kpi.payants) || 0}</strong></article>
+          <article class="kpi-card"><span>Boutiques test</span><strong>${Number(kpi.tests) || 0}</strong></article>
+          <article class="kpi-card"><span>Abonnements arrêtés</span><strong>${Number(kpi.arretes) || 0}</strong></article>
+          <article class="kpi-card"><span>Revenu mensuel</span><strong>${formatPrice(Number(kpi.revenuMensuelCents) || 0)}</strong></article>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table stack-table">
+            <thead><tr><th>Boutique</th><th>Compte</th><th>Métier</th><th>Abonnement</th><th>Tarif</th><th></th></tr></thead>
+            <tbody>${rows || '<tr><td colspan="6">Aucun compte artisan.</td></tr>'}</tbody>
+          </table>
+        </div>
+        <form class="auth-card auth-form" id="platform-edit" hidden>
+          <h2>Modifier le compte</h2>
+          <input type="hidden" id="platform-shop-id" />
+          <label>Nom de la boutique <input id="platform-name" required /></label>
+          <label>E-mail du compte <input id="platform-email" type="email" required /></label>
+          <label>Identifiant public <input id="platform-slug" required /></label>
+          <label>Métier
+            <select id="platform-kind">
+              <option value="boutique">Boutique</option>
+              <option value="itinerant">Itinérant</option>
+            </select>
+          </label>
+          <div class="hero-actions">
+            <button type="submit">Enregistrer</button>
+            <button type="button" class="secondary" id="platform-edit-cancel">Annuler</button>
+          </div>
+        </form>
+      `;
+      const editForm = document.getElementById('platform-edit');
+      app.querySelectorAll('[data-edit]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const account = (data.accounts || []).find((item) => item.shopId === button.dataset.edit);
+          if (!account || !editForm) return;
+          document.getElementById('platform-shop-id').value = account.shopId;
+          document.getElementById('platform-name').value = account.name || '';
+          document.getElementById('platform-email').value = account.email || '';
+          document.getElementById('platform-slug').value = account.slug || '';
+          document.getElementById('platform-kind').value = account.kind === 'itinerant' ? 'itinerant' : 'boutique';
+          editForm.hidden = false;
+          editForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+      document.getElementById('platform-edit-cancel')?.addEventListener('click', () => {
+        if (editForm) editForm.hidden = true;
+      });
+      editForm?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        try {
+          await callFunction('platform-admin', {
+            action: 'update',
+            shopId: document.getElementById('platform-shop-id').value,
+            name: document.getElementById('platform-name').value,
+            email: document.getElementById('platform-email').value,
+            slug: document.getElementById('platform-slug').value,
+            kind: document.getElementById('platform-kind').value,
+          });
+          await renderPlatformAdmin();
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+      app.querySelectorAll('[data-delete]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          if (!confirm('Supprimer ce compte ? La boutique, ses produits, ses commandes et l’accès de l’artisan seront effacés.')) return;
+          button.disabled = true;
+          try {
+            await callFunction('platform-admin', { action: 'delete', shopId: button.dataset.delete });
+            await renderPlatformAdmin();
+          } catch (err) {
+            button.disabled = false;
+            alert(err.message);
+          }
+        });
+      });
+      app.querySelectorAll('[data-close]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          if (!confirm('Fermer cette boutique ? L’abonnement s’arrête et l’artisan n’a plus accès à son espace.')) return;
+          button.disabled = true;
+          try {
+            await callFunction('platform-admin', { action: 'close', shopId: button.dataset.close });
+            await renderPlatformAdmin();
+          } catch (err) {
+            button.disabled = false;
+            alert(err.message);
+          }
+        });
+      });
+      app.querySelectorAll('[data-reopen]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          if (!confirm('Rouvrir cette boutique test ?')) return;
+          button.disabled = true;
+          try {
+            await callFunction('platform-admin', { action: 'reopen', shopId: button.dataset.reopen });
+            await renderPlatformAdmin();
+          } catch (err) {
+            button.disabled = false;
+            alert(err.message);
+          }
+        });
+      });
+    }
+
     async function renderAdminDashboard() {
       if (!session) { location.hash = '#/admin'; return; }
+      if (profile?.platform) { location.hash = '#/admin/comptoir'; return; }
       if (!profile || profile.role !== 'admin') {
         app.innerHTML = `<div class="auth-card"><h1>Accès refusé</h1><p>Ce compte n’est pas un compte commerçant.</p><a class="back-link" href="#/">← Retour</a></div>`;
+        return;
+      }
+
+      try {
+        const current = await callFunction('admin-shop', { action: 'get' });
+        adminMemory.shop = current.shop;
+        if (current.shop?.billing?.status === 'cancelled') {
+          app.innerHTML = `<div class="auth-card"><h1>Abonnement arrêté</h1><p>La boutique est fermée. Elle n’est plus visible, et cet espace ne permet plus de la gérer.</p><a class="back-link" href="#/">← Retour</a></div>`;
+          return;
+        }
+      } catch (err) {
+        app.innerHTML = `<p class="error">⚠️ ${escapeHtml(err.message)}</p>`;
         return;
       }
 
@@ -6757,6 +7488,13 @@ function qrMatrix(text) {
         panel.innerHTML = `
           <div class="section-title"><h2>🏪 Ma boutique</h2></div>
           ${billing.status === 'active' ? `<div class="billing-banner">💳 Abonnement actif — ${formatPrice(billing.priceCents || MERCHANT_PLAN.priceCents)} TTC / mois${billing.provider === 'simulated' ? ' (mode développement)' : ''}</div>` : ''}
+          <details class="settings-fold">
+            <summary>Abonnement</summary>
+            <div class="fold-body">
+              <p class="home-hint">${billing.provider === 'stripe' ? `Le prélèvement de ${formatPrice(billing.priceCents || MERCHANT_PLAN.priceCents)} TTC se fait chaque mois.` : `Le tarif est de ${formatPrice(billing.priceCents || MERCHANT_PLAN.priceCents)} TTC par mois. En mode développement, aucune carte n’est débitée.`}</p>
+              <button type="button" class="secondary" id="cancel-subscription">Arrêter l’abonnement</button>
+            </div>
+          </details>
           <div class="settings-folds">
             <details class="settings-fold">
               <summary>Paiement des commandes</summary>
@@ -6952,6 +7690,20 @@ function qrMatrix(text) {
 
         bindShopPreview(panel);
         bindTradeCarousel(panel);
+        document.getElementById('cancel-subscription')?.addEventListener('click', async () => {
+          const ok = confirm('Arrêter l’abonnement ? La boutique sera fermée et ne sera plus accessible. Les prélèvements suivants s’arrêtent.');
+          if (!ok) return;
+          const button = document.getElementById('cancel-subscription');
+          if (button) button.disabled = true;
+          try {
+            await callFunction('create-merchant', { action: 'cancel' });
+            adminMemory.shop = null;
+            await renderAdminDashboard();
+          } catch (err) {
+            if (button) button.disabled = false;
+            alert(err.message);
+          }
+        });
         if (s.kind === 'itinerant') {
           renderTradeEditor(cleanTradeList(s.appearance?.trades));
           document.getElementById('add-trade')?.addEventListener('click', () => {
@@ -7149,13 +7901,13 @@ function qrMatrix(text) {
         });
         const list = visible.map((p) => `
           <tr class="${p.id === marked ? 'is-fresh' : ''}">
-            <td>${p.image_url ? `<img src="${escapeHtml(p.image_url)}" style="width:40px;height:40px;object-fit:cover;border-radius:6px" />` : '—'}</td>
-            <td>${escapeHtml(p.name)}<br><span class="home-hint">${payInShopOnly(p) ? 'En caisse uniquement' : 'Carte possible'} · ${Array.isArray(p.allergens) && p.allergens.includes('aucun') ? 'Aucun allergène' : (Array.isArray(p.allergens) && p.allergens.length ? p.allergens.map(allergenName).filter(Boolean).join(', ') : 'Allergènes à renseigner')}${p.stock_tracked ? ` · En stock ${formatStockQty(p.sold_by === 'weight' ? 'weight' : 'piece', Number(p.stock_qty) || 0)} · Il restera ${formatStockQty(p.sold_by === 'weight' ? 'weight' : 'piece', (Number(p.stock_qty) || 0) - stockCommitted(p.id))}` : ''}</span></td>
-            <td>${escapeHtml(p.category || '—')}${p.shelf_category ? `<br><span class="home-hint">${escapeHtml(p.shelf_category)}</span>` : ''}</td>
-            <td>${priceHtml(p)}</td>
-            <td><input class="promo-input" type="number" min="0" max="90" step="1" data-promo="${p.id}" value="${promoPercent(p.promo_percent)}" aria-label="Promotion de ${escapeHtml(p.name)} en pourcentage" /> %</td>
-            <td><label class="avail-check"><input type="checkbox" data-available="${p.id}" ${p.available ? 'checked' : ''} aria-label="Disponible : ${escapeHtml(p.name)}" /> ${p.available ? 'Oui' : 'Non'}</label></td>
-            <td class="actions">
+            <td data-label="Photo">${p.image_url ? `<img src="${escapeHtml(p.image_url)}" style="width:40px;height:40px;object-fit:cover;border-radius:6px" />` : '—'}</td>
+            <td data-label="Nom">${escapeHtml(p.name)}<br><span class="home-hint">${payInShopOnly(p) ? 'En caisse uniquement' : 'Carte possible'} · ${Array.isArray(p.allergens) && p.allergens.includes('aucun') ? 'Aucun allergène' : (Array.isArray(p.allergens) && p.allergens.length ? p.allergens.map(allergenName).filter(Boolean).join(', ') : 'Allergènes à renseigner')}${p.stock_tracked ? ` · En stock ${formatStockQty(p.sold_by === 'weight' ? 'weight' : 'piece', Number(p.stock_qty) || 0)} · Il restera ${formatStockQty(p.sold_by === 'weight' ? 'weight' : 'piece', (Number(p.stock_qty) || 0) - stockCommitted(p.id))}` : ''}</span></td>
+            <td data-label="Catégorie">${escapeHtml(p.category || '—')}${p.shelf_category ? `<br><span class="home-hint">${escapeHtml(p.shelf_category)}</span>` : ''}</td>
+            <td data-label="Prix">${priceHtml(p)}</td>
+            <td data-label="Promotion"><input class="promo-input" type="number" min="0" max="90" step="1" data-promo="${p.id}" value="${promoPercent(p.promo_percent)}" aria-label="Promotion de ${escapeHtml(p.name)} en pourcentage" /> %</td>
+            <td data-label="Dispo"><label class="avail-check"><input type="checkbox" data-available="${p.id}" ${p.available ? 'checked' : ''} aria-label="Disponible : ${escapeHtml(p.name)}" /> ${p.available ? 'Oui' : 'Non'}</label></td>
+            <td class="actions" data-label="Actions">
               <button data-edit="${p.id}" class="secondary">✏️</button>
               <button data-del="${p.id}" class="danger">🗑️</button>
             </td>
@@ -7280,7 +8032,7 @@ function qrMatrix(text) {
 
           <label class="product-search">Rechercher <input id="product-search" type="search" placeholder="Nom ou catégorie" value="${escapeHtml(productSearch)}" /></label>
           <div class="table-wrap">
-            <table class="admin-table">
+            <table class="admin-table stack-table">
               <thead><tr><th></th><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Promotion</th><th>Dispo</th><th></th></tr></thead>
               <tbody>${list}</tbody>
             </table>
@@ -7994,12 +8746,12 @@ function qrMatrix(text) {
         justChanged = '';
         const list = rows.map((customer) => `
           <tr class="${customer.id === marked ? 'is-fresh' : ''}">
-            <td>${escapeHtml(`${customer.first_name || ''} ${customer.last_name || ''}`.trim() || '—')}</td>
-            <td>${escapeHtml(customer.email || '—')}</td>
-            <td>${escapeHtml(formatPhone(customer.phone) || '—')}</td>
-            <td>${customer.newsletter_opt_in ? 'Oui' : 'Non'}</td>
-            <td>${customer.sms_opt_in ? 'Oui' : 'Non'}</td>
-            <td class="actions">
+            <td data-label="Nom">${escapeHtml(`${customer.first_name || ''} ${customer.last_name || ''}`.trim() || '—')}</td>
+            <td data-label="E-mail">${escapeHtml(customer.email || '—')}</td>
+            <td data-label="Téléphone">${escapeHtml(formatPhone(customer.phone) || '—')}</td>
+            <td data-label="Newsletter">${customer.newsletter_opt_in ? 'Oui' : 'Non'}</td>
+            <td data-label="SMS">${customer.sms_opt_in ? 'Oui' : 'Non'}</td>
+            <td class="actions" data-label="Actions">
               <button data-edit-customer="${customer.id}" class="secondary">✏️</button>
               <button data-del-customer="${customer.id}" class="danger">🗑️</button>
             </td>
@@ -8053,7 +8805,7 @@ function qrMatrix(text) {
           </div>
           <label>Rechercher <input id="customer-search" type="search" placeholder="Nom, e-mail ou téléphone" value="${escapeHtml(query)}" /></label>
           <div class="table-wrap">
-            <table class="admin-table">
+            <table class="admin-table stack-table">
               <thead><tr><th>Nom</th><th>E-mail</th><th>Téléphone</th><th>Newsletter</th><th>SMS</th><th></th></tr></thead>
               <tbody>${list}</tbody>
             </table>
@@ -8897,7 +9649,7 @@ function qrMatrix(text) {
             `).join('')}
           </div>
           <div class="table-wrap orders-wrap">
-            <table class="admin-table orders-table">
+            <table class="admin-table orders-table stack-table">
               <thead><tr><th>N°</th><th>Retrait</th><th>Client</th><th>Article</th>${shop?.kind === 'itinerant' ? '' : '<th>En stock</th><th>Commandé</th><th>Il restera</th>'}<th>Total</th><th>Statut</th><th></th></tr></thead>
               ${rows}
             </table>
