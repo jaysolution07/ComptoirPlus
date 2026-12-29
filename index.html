@@ -5471,7 +5471,7 @@ function qrMatrix(text) {
     async function merchantSignupMode() {
       try {
         const pricing = await callFunction('create-merchant', { action: 'pricing' });
-        return { testOpen: pricing.simulateAvailable === true, plan: pricing.plan || MERCHANT_PLAN };
+        return { testOpen: false, plan: pricing.plan || MERCHANT_PLAN };
       } catch {
         return { testOpen: false, plan: MERCHANT_PLAN };
       }
@@ -5488,8 +5488,8 @@ function qrMatrix(text) {
           <div class="auth-card" style="max-width:520px">
             <p class="eyebrow">Inscription commerçant</p>
             <h1>Vous avez déjà une boutique</h1>
-            <p>Ce compte gère déjà un espace commerçant. Une boutique test s’ouvre avec une autre adresse e-mail, pour laisser la boutique actuelle intacte.</p>
-            <p><button type="button" id="signup-other">${testOpen ? 'Ouvrir une boutique test avec un autre compte' : 'Utiliser un autre compte'}</button></p>
+            <p>Ce compte gère déjà un espace commerçant. Une autre boutique s’ouvre avec une autre adresse e-mail, pour laisser la boutique actuelle intacte.</p>
+            <p><button type="button" id="signup-other">Utiliser un autre compte</button></p>
             <p class="auth-link"><a href="#/admin/dashboard">Retour à mon espace pro</a></p>
           </div>
         `;
@@ -5569,10 +5569,6 @@ function qrMatrix(text) {
           if (!session && password) await signIn(email, password);
           if (result.checkoutUrl) {
             window.location.href = result.checkoutUrl;
-            return;
-          }
-          if (result.simulate) {
-            location.hash = '#/inscription/confirmation?simulate=1';
             return;
           }
           throw new Error('Paiement indisponible pour le moment');
