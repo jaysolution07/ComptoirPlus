@@ -3080,8 +3080,8 @@
       if (!Array.isArray(value)) return [];
       return value.slice(0, 12).map((item) => {
         const name = String(item?.name || '').trim().slice(0, 40);
-        const photo = String(item?.photo || '');
-        return name ? { name, photo: photo.startsWith('data:image/') ? photo : '' } : null;
+        const photo = usablePhoto(item?.photo);
+        return name ? { name, photo } : null;
       }).filter(Boolean);
     }
 
@@ -3868,7 +3868,7 @@ function qrMatrix(text) {
     function tradeCardHtml(trade, extraClass = '') {
       return `
         <button type="button" class="trade-card${extraClass}" data-trade="${escapeHtml(trade.name)}">
-          ${trade.photo ? `<img src="${escapeHtml(trade.photo)}" alt="" />` : `<div class="empty-img">${escapeHtml(trade.name.charAt(0))}</div>`}
+          ${trade.photo ? `<img src="${escapeHtml(trade.photo)}" alt="" loading="lazy" />` : `<div class="empty-img">${escapeHtml(trade.name.charAt(0))}</div>`}
           <strong>${escapeHtml(trade.name)}</strong>
         </button>
       `;
@@ -4366,6 +4366,57 @@ function qrMatrix(text) {
       });
     }
 
+    const PHOTO_BUCKET = 'shop-photos';
+
+    function photoBucketPrefix() {
+      return `${SUPABASE_URL}/storage/v1/object/public/${PHOTO_BUCKET}/`;
+    }
+
+    function isInlinePhoto(value) {
+      return String(value || '').startsWith('data:image/');
+    }
+
+    function isStoredPhoto(value, shopId) {
+      const photo = String(value || '');
+      const prefix = shopId ? `${photoBucketPrefix()}${shopId}/` : photoBucketPrefix();
+      return photo.startsWith(prefix) && photo.length < 300 && !photo.includes('..');
+    }
+
+    function usablePhoto(value) {
+      const photo = String(value || '');
+      if (isInlinePhoto(photo) || isStoredPhoto(photo)) return photo;
+      return '';
+    }
+
+    async function storeShopPhoto(shopId, folder, value) {
+      const photo = String(value || '').trim();
+      if (!photo) return '';
+      if (isStoredPhoto(photo, shopId)) return photo;
+      if (!shopId || !isInlinePhoto(photo)) throw new Error('Photo invalide');
+      const blob = await (await fetch(photo)).blob();
+      if (blob.size > 1048576) throw new Error('La photo dépasse 1 Mo.');
+      const ext = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : 'jpg';
+      const name = `${folder}/${crypto.randomUUID()}.${ext}`;
+      const { error } = await adminClient.storage.from(PHOTO_BUCKET).upload(`${shopId}/${name}`, blob, {
+        contentType: blob.type || 'image/jpeg',
+        cacheControl: '31536000',
+        upsert: false,
+      });
+      if (error) throw new Error('La photo n’a pas pu être enregistrée.');
+      return `${photoBucketPrefix()}${shopId}/${name}`;
+    }
+
+    async function removeStoredPhoto(shopId, value) {
+      if (!isStoredPhoto(value, shopId)) return;
+      const path = String(value).slice(photoBucketPrefix().length);
+      await adminClient.storage.from(PHOTO_BUCKET).remove([path]);
+    }
+
+    function shopPhotoUrls(source) {
+      const trades = Array.isArray(source?.appearance?.trades) ? source.appearance.trades : [];
+      return [source?.logo_url, source?.banner_url, ...trades.map((trade) => trade?.photo)].filter(Boolean);
+    }
+
     function dropzoneHtml(id, { label, hint, kind = 'banner' }) {
       const kindClass = kind === 'logo' ? 'logo-drop' : kind === 'product' ? 'product-drop' : 'banner-drop';
       return `
@@ -4478,7 +4529,7 @@ function qrMatrix(text) {
       });
       const cards = previewProducts.map((p) => `
         <article class="product-card" data-cats="${escapeHtml(JSON.stringify(productCategories(p)))}">
-          ${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="" />` : `<div class="empty-img">${escapeHtml((p.name || '?').charAt(0))}</div>`}
+          ${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="" loading="lazy" />` : `<div class="empty-img">${escapeHtml((p.name || '?').charAt(0))}</div>`}
           ${categoryBadges(p) ? `<div class="product-cats">${categoryBadges(p)}</div>` : ''}
           ${productPills(p)}
           <h3>${escapeHtml(p.name)}</h3>
@@ -5826,7 +5877,7 @@ function qrMatrix(text) {
           const qty = cart[p.id] || 0;
           return `
             <article class="product-card">
-              ${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" />` : `<div class="empty-img">${escapeHtml((p.name || '?').charAt(0))}</div>`}
+              ${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" />` : `<div class="empty-img">${escapeHtml((p.name || '?').charAt(0))}</div>`}
               ${categoryBadges(p) ? `<div class="product-cats">${categoryBadges(p)}</div>` : ''}
           ${productPills(p)}
               <h3>${escapeHtml(p.name)}</h3>
@@ -7868,7 +7919,17 @@ function qrMatrix(text) {
           const button = document.getElementById('save-settings');
           const started = markAction(button, 'Enregistré');
           const next = readSettingsDraft();
+          const previousPhotos = shopPhotoUrls(shop);
           try {
+            next.logo_url = await storeShopPhoto(shop.id, 'logo', next.logo_url);
+            next.banner_url = await storeShopPhoto(shop.id, 'banner', next.banner_url);
+            next.appearance = {
+              ...(next.appearance || {}),
+              trades: await Promise.all((next.appearance?.trades || []).map(async (trade) => ({
+                ...trade,
+                photo: await storeShopPhoto(shop.id, 'trades', trade.photo),
+              }))),
+            };
             await callFunction('admin-shop', {
               action: 'update',
               shop: {
@@ -7877,6 +7938,10 @@ function qrMatrix(text) {
               },
             });
             await loadShop();
+            const kept = new Set(shopPhotoUrls(shop));
+            for (const url of previousPhotos) {
+              if (!kept.has(url)) await removeStoredPhoto(shop.id, url);
+            }
             draft = shop;
             await releaseAction(button, started);
             renderSettings();
@@ -8353,7 +8418,10 @@ function qrMatrix(text) {
           try {
             const sent = { ...payload };
             if (editingId) sent.id = editingId;
+            const previousPhoto = current?.image_url || '';
+            sent.image_url = await storeShopPhoto(shop.id, 'products', sent.image_url);
             const result = await callFunction('admin-products', { action: editingId ? 'update' : 'create', product: sent });
+            if (previousPhoto && previousPhoto !== sent.image_url) await removeStoredPhoto(shop.id, previousPhoto);
             if (result?.product) {
               products = (products || []).map((item) => item.id === localId ? result.product : item);
               remember();
@@ -8502,12 +8570,14 @@ function qrMatrix(text) {
         panel.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', async () => {
           if (!confirm('Supprimer ce produit ?')) return;
           const id = b.dataset.del;
+          const removedPhoto = (products || []).find((item) => item.id === id)?.image_url || '';
           const previous = cloneData(products);
           products = (products || []).filter((item) => item.id !== id);
           remember();
           renderProducts();
           try {
             await callFunction('admin-products', { action: 'delete', product: { id } });
+            await removeStoredPhoto(shop.id, removedPhoto);
             toast('✅ Produit supprimé');
           } catch (err) {
             products = previous;
@@ -9536,7 +9606,7 @@ function qrMatrix(text) {
                 const prep = Math.max(1, Math.round(Number(product.prep_minutes) || 10));
                 return `
                   <button type="button" class="phone-dish ${line ? 'is-on' : ''}" data-phone-pick="${product.id}">
-                    ${product.image_url ? `<img src="${escapeHtml(product.image_url)}" alt="" />` : `<div class="empty-img">${escapeHtml((product.name || '?').charAt(0))}</div>`}
+                    ${product.image_url ? `<img src="${escapeHtml(product.image_url)}" alt="" loading="lazy" />` : `<div class="empty-img">${escapeHtml((product.name || '?').charAt(0))}</div>`}
                     <strong>${escapeHtml(product.name)}</strong>
                     <span>${formatPrice(saleCents(product))}${product.sold_by === 'weight' ? ' / kg' : ''}</span>
                     <span>Prêt en ${prep} min</span>
