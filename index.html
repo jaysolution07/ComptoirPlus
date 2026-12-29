@@ -4292,6 +4292,8 @@ function qrMatrix(text) {
             img.naturalWidth * scale * sx,
             img.naturalHeight * scale * sx,
           );
+          const webp = canvas.toDataURL('image/webp', preset.quality);
+          if (webp.startsWith('data:image/webp')) return webp;
           return canvas.toDataURL('image/jpeg', preset.quality);
         }
 
