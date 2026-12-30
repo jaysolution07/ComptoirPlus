@@ -2645,22 +2645,16 @@
 
   <main class="site-main" id="app">
     <section class="landing">
-      <div class="hero-band">
-        <div class="hero-copy">
-          <p class="eyebrow">Boutique en ligne · Click &amp; collect</p>
-          <h1>Comptoir+ : boutique en ligne et click &amp; collect pour artisans</h1>
-          <p class="lead">Pour le boucher, le fromager, le boulanger, le primeur et l’artisan de marché. Vos clients commandent, choisissent un créneau, et viennent retirer. 59 € TTC par mois, sans commission.</p>
-        </div>
+      <div class="landing-inner">
+        <section class="landing-section">
+          <h1>Parler de votre boutique en ligne</h1>
+          <p class="lead">Une question sur Comptoir+ ? Écrivez à JaySolution, ou créez votre boutique sans rendez-vous.</p>
+          <p><a href="./">Accueil Comptoir+</a> · <a href="tarifs.html">Tarifs</a> · <a href="inscription.html">Créer ma boutique</a></p>
+        </section>
       </div>
     </section>
   </main>
-  <noscript>
-    <section>
-      <h1>Comptoir+ — boutique en ligne et click &amp; collect pour artisans</h1>
-      <p>Comptoir+ permet à un artisan de bouche d’ouvrir sa boutique en ligne. Le client commande, choisit un créneau de retrait, et vient chercher sa commande. L’abonnement est de 59 € TTC par mois, sans commission sur les ventes.</p>
-      <p><a href="fonctionnalites.html">Fonctionnalités</a> · <a href="pour-qui.html">Pour qui ?</a> · <a href="tarifs.html">Tarifs</a> · <a href="contact.html">Contact</a> · <a href="inscription.html">Créer ma boutique</a></p>
-    </section>
-  </noscript>
+  <noscript><section><h1>Parler de votre boutique en ligne</h1><p>Une question sur Comptoir+ ? Écrivez à JaySolution, ou créez votre boutique sans rendez-vous.</p><p>Une question sur Comptoir+ ? Écrivez à JaySolution ou créez votre boutique en ligne.</p><p><a href="./">Accueil</a> · <a href="pour-qui.html">Métiers</a> · <a href="tarifs.html">Tarifs</a></p></section></noscript>
   <footer class="site-footer" id="site-footer" hidden></footer>
 
   <div id="crop-modal" hidden>
@@ -2714,7 +2708,89 @@
     const shopClient = createAuthClient(AUTH_KEYS.shop);
     let supabase = shopClient;
 
-    const PUBLIC_PAGES = ['fonctionnalites', 'pour-qui', 'tarifs', 'contact', 'solution', 'mentions', 'confidentialite', 'conditions', 'inscription'];
+    const METIER_PAGES = {
+      'click-and-collect-boucherie': {
+        title: 'Click and collect boucherie — boutique en ligne Comptoir+',
+        description: 'Click and collect pour boucherie : vos clients commandent la viande en ligne, choisissent un créneau et retirent au comptoir. Vente au poids, sans commission.',
+        h1: 'Click and collect pour boucherie',
+        lead: 'Une boucherie peut ouvrir sa boutique en ligne sans marketplace. Le client choisit ses pièces, le poids souhaité et l’heure de retrait.',
+        body: 'En boucherie, la commande arrive souvent pour le jour même ou le lendemain. Comptoir+ affiche le catalogue, le prix au kilo et les allergènes. Le client commande depuis son téléphone, puis vient chercher au comptoir. Si le stock suivi ne suffit pas, il est prévenu avant de valider. Le montant d’un article au poids suit la pesée réelle, et le règlement peut se faire au retrait.',
+        points: ['Catalogue viande, volaille et plats, au kilo ou à la pièce', 'Créneaux de retrait selon vos horaires de boutique', 'Stock suivi : en stock, commandé, il restera', 'Lien public à coller sur Google Business'],
+      },
+      'click-and-collect-charcuterie': {
+        title: 'Click and collect charcuterie — commande et retrait Comptoir+',
+        description: 'Boutique en ligne et click and collect pour charcuterie. Commande à la coupe ou à la pièce, créneau de retrait, 59 € TTC par mois, sans commission.',
+        h1: 'Click and collect pour charcuterie',
+        lead: 'La charcuterie vend à la coupe, à la pièce et en plateaux. La boutique en ligne doit suivre ce rythme, avec un retrait à l’heure choisie.',
+        body: 'Comptoir+ permet de présenter pâtés, jambons, saucissons et plateaux avec photo, prix et allergènes. Le client commande, choisit son créneau, et passe retirer. Vous voyez la commande dans votre espace, avec le nom, les articles et l’heure. Pas de commission sur les ventes.',
+        points: ['Produits à la coupe ou à la pièce', 'Allergènes visibles avant la commande', 'Retrait au comptoir à l’heure choisie', 'Abonnement fixe, sans commission'],
+      },
+      'click-and-collect-fromagerie': {
+        title: 'Click and collect fromagerie — boutique en ligne fromager',
+        description: 'Click and collect pour fromagerie : commande en ligne, vente au poids, créneau de retrait. Pour le fromager en boutique ou sur le marché.',
+        h1: 'Click and collect pour fromagerie',
+        lead: 'Un fromager vend souvent à la coupe. La boutique en ligne doit accepter un poids demandé, puis le retrait au comptoir ou sur le marché.',
+        body: 'Comptoir+ sert la fromagerie fixe et le fromager itinérant. Le client commande un fromage, indique le poids souhaité, et choisit son créneau. Vous préparez la commande, puis le client vient la chercher. Les allergènes et l’origine peuvent figurer sur la fiche produit.',
+        points: ['Vente au poids pour les fromages à la coupe', 'Boutique ou marché, avec créneaux adaptés', 'Fiche produit : origine, allergènes, conservation', 'Lien unique, sans annuaire ni marketplace'],
+      },
+      'click-and-collect-boulangerie': {
+        title: 'Click and collect boulangerie — commande en ligne pain et viennoiserie',
+        description: 'Click and collect pour boulangerie : le client commande pains et viennoiseries, choisit un créneau du matin et vient retirer. Sans commission.',
+        h1: 'Click and collect pour boulangerie',
+        lead: 'En boulangerie, le retrait se joue souvent tôt. La boutique en ligne doit proposer des créneaux clairs, sans file d’attente au téléphone.',
+        body: 'Comptoir+ permet au boulanger de publier pains, viennoiseries et pâtisseries du jour. Le client commande la veille ou le matin, choisit l’heure de passage, et retire en boutique. Vous voyez les commandes par créneau, ce qui aide à préparer sans être débordé.',
+        points: ['Commande de pains, viennoiseries et pièces', 'Créneaux de retrait selon vos horaires', 'Vue des commandes par heure de passage', 'Boutique à votre nom, sans commission'],
+      },
+      'click-and-collect-patisserie': {
+        title: 'Click and collect pâtisserie — commande en ligne gâteaux et entremets',
+        description: 'Boutique en ligne et click and collect pour pâtisserie. Commande de gâteaux, créneau de retrait, allergènes visibles, sans commission.',
+        h1: 'Click and collect pour pâtisserie',
+        lead: 'La pâtisserie vend des pièces, des entremets et des commandes pour une heure précise. Le client doit pouvoir réserver et venir retirer.',
+        body: 'Comptoir+ affiche vos gâteaux avec photo, prix et allergènes. Le client commande, choisit le jour et l’heure, puis retire en boutique. Vous préparez à partir de la liste des commandes. L’abonnement est fixe : Comptoir+ ne prend pas de commission.',
+        points: ['Fiches produits avec allergènes', 'Retrait à date et heure choisies', 'Commandes visibles dans l’espace artisan', 'Personnalisation : logo, bannière, couleurs'],
+      },
+      'click-and-collect-primeur': {
+        title: 'Click and collect primeur — boutique en ligne fruits et légumes',
+        description: 'Click and collect pour primeur : paniers, fruits et légumes commandés en ligne, retrait en boutique. Vente au poids possible, sans commission.',
+        h1: 'Click and collect pour primeur',
+        lead: 'Le primeur vend au poids, au filet ou en panier. La commande en ligne doit rester simple, avec un retrait le jour choisi.',
+        body: 'Comptoir+ permet de publier fruits, légumes et paniers. Le client commande, choisit son créneau, et vient retirer. Un article au poids reste une estimation jusqu’à la pesée. Vous suivez le stock des produits suivis, et le client est prévenu s’il demande plus que la quantité restante.',
+        points: ['Fruits, légumes, filets et paniers', 'Vente au poids ou à la pièce', 'Retrait en boutique à l’heure choisie', 'Alerte si le stock suivi est insuffisant'],
+      },
+      'click-and-collect-epicerie': {
+        title: 'Click and collect épicerie fine — boutique en ligne Comptoir+',
+        description: 'Click and collect pour épicerie fine : bocaux, épicerie et produits locaux commandés en ligne, retrait en boutique, sans commission.',
+        h1: 'Click and collect pour épicerie fine',
+        lead: 'L’épicerie fine vend des références nombreuses. La boutique en ligne doit permettre de chercher, commander et retirer sans passer par une marketplace.',
+        body: 'Comptoir+ donne à l’épicerie un catalogue avec recherche, catégories, photos et prix. Le client compose son panier, choisit un créneau, et vient retirer. Chaque boutique a son lien public, à partager vous-même. Les clients des autres commerçants ne voient pas votre catalogue.',
+        points: ['Catalogue avec recherche et catégories', 'Panier et créneau de retrait', 'Lien public isolé, à votre nom', 'Espace artisan pour produits et commandes'],
+      },
+      'click-and-collect-maraicher': {
+        title: 'Click and collect maraîcher — commande panier et retrait marché',
+        description: 'Click and collect pour maraîcher : paniers et légumes commandés en ligne, retrait au marché ou à la ferme. Pour l’artisan itinérant, sans commission.',
+        h1: 'Click and collect pour maraîcher',
+        lead: 'Le maraîcher vend souvent au marché, en panier ou au poids. La commande en ligne doit indiquer le lieu et l’heure de retrait.',
+        body: 'Comptoir+ sert le maraîcher itinérant : présentation du métier, horaires, et commande pour un créneau. Le client réserve son panier, puis vient le chercher sur place. Vous fixez combien de commandes un créneau peut prendre, pour ne pas être débordé.',
+        points: ['Paniers et légumes, au poids ou à la pièce', 'Retrait au marché ou sur le lieu de vente', 'Capacité par créneau pour l’itinérant', 'Page à votre nom, avec photos du métier'],
+      },
+      'click-and-collect-marche': {
+        title: 'Click and collect marché — commande en ligne artisan itinérant',
+        description: 'Click and collect pour artisan de marché : commande en ligne, créneau de retrait sur le stand, capacité par horaire, sans commission.',
+        h1: 'Click and collect pour artisan de marché',
+        lead: 'Sur un marché, le client veut commander avant d’arriver, puis retirer au stand à l’heure dite.',
+        body: 'Comptoir+ est prévu pour l’artisan itinérant : marché, stand ou tournée. Vous publiez vos jours, vos horaires et le nombre de pièces possibles par créneau. Le client commande, choisit l’heure, et vient retirer sur place. La page présente votre métier, vos photos et votre histoire.',
+        points: ['Jours et lieux de marché', 'Créneaux avec capacité limitée', 'Présentation du métier en photos', 'Commandes du jour dans l’espace artisan'],
+      },
+      'click-and-collect-camion-pizza': {
+        title: 'Click and collect camion pizza — commande en ligne et retrait',
+        description: 'Click and collect pour camion à pizza : commande en ligne, créneau de retrait, capacité par horaire. Pour le pizzaïolo itinérant, sans commission.',
+        h1: 'Click and collect pour camion à pizza',
+        lead: 'Un camion à pizza a un four limité. Les commandes en ligne doivent respecter le nombre de pièces possibles sur chaque créneau.',
+        body: 'Comptoir+ permet au pizzaïolo itinérant de publier sa carte, ses soirs de présence et ses créneaux. Le client commande, choisit l’heure, et vient retirer au camion. Vous voyez les commandes dans l’ordre de retrait. La capacité par créneau évite de promettre plus que ce que le four peut sortir.',
+        points: ['Carte et photos du camion', 'Créneaux selon vos soirs de présence', 'Pièces possibles affichées par horaire', 'Retrait sur place, sans commission'],
+      },
+    };
+    const PUBLIC_PAGES = ['fonctionnalites', 'pour-qui', 'tarifs', 'contact', 'solution', 'mentions', 'confidentialite', 'conditions', 'inscription', ...Object.keys(METIER_PAGES)];
     const SITE_URL = 'https://jaysolution07.github.io/ComptoirPlus/';
 
     function appRootPath() {
@@ -4979,6 +5055,11 @@ function qrMatrix(text) {
         description: 'Conditions d’abonnement Comptoir+ : service, prix, obligations de l’artisan et fin de contrat.',
         path: 'conditions.html',
       },
+      ...Object.fromEntries(Object.entries(METIER_PAGES).map(([slug, page]) => [slug, {
+        title: page.title,
+        description: page.description,
+        path: `${slug}.html`,
+      }])),
     };
 
     function setMeta(id, attr, value) {
@@ -5384,7 +5465,7 @@ function qrMatrix(text) {
           return;
         }
       }
-      const marketing = ['solution', 'tarifs', 'fonctionnalites', 'pour-qui', 'contact'];
+      const marketing = ['solution', 'tarifs', 'fonctionnalites', 'pour-qui', 'contact', ...Object.keys(METIER_PAGES)];
       if (parts[0] !== 'boutique') {
         resetTheme();
         resetShopTab();
@@ -5418,7 +5499,43 @@ function qrMatrix(text) {
     }
 
     // ---------- Site vitrine ----------
+    function metierLinksHtml() {
+      return `<p class="section-lead">Pages métiers :</p><p>${Object.entries(METIER_PAGES).map(([slug, page]) => `<a href="${slug}.html">${page.h1.replace('Click and collect pour ', '')}</a>`).join(' · ')}</p>`;
+    }
+
+    function renderMetierPage(section) {
+      const page = METIER_PAGES[section];
+      if (!page) return false;
+      const price = planLabel();
+      app.innerHTML = `
+        <section class="landing">
+          <div class="landing-inner">
+            <section class="landing-section">
+              <p class="eyebrow">Métier</p>
+              <h1>${page.h1}</h1>
+              <p class="lead">${page.lead}</p>
+            </section>
+            <section class="landing-section">
+              <h2>Comment ça marche pour ce métier</h2>
+              <p>${page.body}</p>
+              <ul class="price-list">${page.points.map((point) => `<li>${point}</li>`).join('')}</ul>
+              <p>L’abonnement Comptoir+ est de ${price}, sans commission sur les ventes. <a href="tarifs.html">Voir les tarifs</a> · <a href="fonctionnalites.html">Voir les fonctionnalités</a> · <a href="pour-qui.html">Tous les métiers</a></p>
+            </section>
+            <section class="landing-section">${metierLinksHtml()}</section>
+            <section class="final-cta">
+              <h2>Ouvrez votre boutique en ligne</h2>
+              <p>Créez votre page, ajoutez vos produits, et partagez votre lien.</p>
+              <a class="button-link" href="inscription.html">Créer ma boutique — ${price}</a>
+            </section>
+          </div>
+        </section>
+      `;
+      window.scrollTo(0, 0);
+      return true;
+    }
+
     function renderMarketingSection(section) {
+      if (renderMetierPage(section)) return true;
       const price = planLabel();
       const pages = {
         fonctionnalites: {
@@ -5453,7 +5570,8 @@ function qrMatrix(text) {
           body: `
             <section class="landing-section">
               <h2>Les métiers</h2>
-              <p class="section-lead">Boucher, fromager, boulanger, primeur, épicier, pizzaïolo, maraîcher. Le click and collect suit votre façon de travailler.</p>
+              <p class="section-lead">Boucher, charcutier, fromager, boulanger, pâtissier, primeur, épicier, pizzaïolo, maraîcher. Le click and collect suit votre façon de travailler.</p>
+              ${metierLinksHtml()}
               <table class="compare">
                 <thead><tr><th></th><th>Artisan en boutique</th><th>Artisan itinérant</th></tr></thead>
                 <tbody>
@@ -5701,6 +5819,7 @@ function qrMatrix(text) {
                   <figcaption>Maraîcher</figcaption>
                 </figure>
               </div>
+              ${metierLinksHtml()}
             </section>
 
             <section class="landing-section" id="section-pour-qui">

@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jaysolution07.github.io/ComptoirPlus/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://jaysolution07.github.io/ComptoirPlus/fonctionnalites.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://jaysolution07.github.io/ComptoirPlus/pour-qui.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://jaysolution07.github.io/ComptoirPlus/tarifs.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://jaysolution07.github.io/ComptoirPlus/contact.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://jaysolution07.github.io/ComptoirPlus/inscription.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://jaysolution07.github.io/ComptoirPlus/mentions.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://jaysolution07.github.io/ComptoirPlus/confidentialite.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://jaysolution07.github.io/ComptoirPlus/conditions.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://jaysolution07.github.io/ComptoirPlus/?boutique=jaysolution-2</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/fonctionnalites.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/pour-qui.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/tarifs.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/contact.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/inscription.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/mentions.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/confidentialite.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/conditions.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/click-and-collect-boucherie.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/click-and-collect-charcuterie.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/click-and-collect-fromagerie.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/click-and-collect-boulangerie.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/click-and-collect-patisserie.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/click-and-collect-primeur.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/click-and-collect-epicerie.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/click-and-collect-maraicher.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/click-and-collect-marche.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/click-and-collect-camion-pizza.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jaysolution07.github.io/ComptoirPlus/?boutique=jaysolution-2</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
 </urlset>
