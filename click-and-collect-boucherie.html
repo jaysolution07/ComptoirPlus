@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1F3D2C" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Comptoir+" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.json" />
   <title>Click and collect boucherie — boutique en ligne Comptoir+</title>
   <meta name="description" content="Click and collect pour boucherie : vos clients commandent la viande en ligne, choisissent un créneau et retirent au comptoir. Vente au poids, sans commission." />
   <meta name="robots" content="index,follow" id="meta-robots" />
@@ -2656,6 +2662,13 @@
   </main>
   <noscript><section><h1>Click and collect pour boucherie</h1><p>Une boucherie peut ouvrir sa boutique en ligne sans marketplace. Le client choisit ses pièces, le poids souhaité et l’heure de retrait.</p><p>Click and collect pour boucherie : vos clients commandent la viande en ligne, choisissent un créneau et retirent au comptoir. Vente au poids, sans commission.</p><p><a href="./">Accueil</a> · <a href="pour-qui.html">Métiers</a> · <a href="tarifs.html">Tarifs</a></p></section></noscript>
   <footer class="site-footer" id="site-footer" hidden></footer>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
 
   <div id="crop-modal" hidden>
     <div class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="crop-title">

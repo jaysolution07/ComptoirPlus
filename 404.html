@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1F3D2C" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Comptoir+" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.json" />
   <title>Comptoir+ — Boutique en ligne et click &amp; collect pour artisans</title>
   <meta name="description" content="Comptoir+ est la boutique en ligne des artisans de bouche : boucher, fromager, boulanger, primeur, marché. Vos clients commandent, choisissent un créneau et viennent retirer. 59 € TTC par mois, sans commission." />
   <meta name="robots" content="index,follow" id="meta-robots" />
@@ -2662,6 +2668,13 @@
     </section>
   </noscript>
   <footer class="site-footer" id="site-footer" hidden></footer>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
 
   <div id="crop-modal" hidden>
     <div class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="crop-title">
