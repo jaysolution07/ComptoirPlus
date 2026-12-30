@@ -5029,7 +5029,7 @@ function qrMatrix(text) {
       legalArticle('Conditions d’abonnement', [
         { h: 'Le service', body: `<p>Comptoir+ met à disposition de l’artisan une boutique click and collect : catalogue, créneaux de retrait, commandes, carnet clients et messages. Comptoir+ n’est pas le vendeur des produits. L’artisan fixe ses prix, ses stocks, ses allergènes et ses conditions de vente.</p>` },
         { h: 'Prix', body: `<p>L’ouverture est un abonnement de ${escapeHtml(planLabel())}, au tarif affiché lors de l’inscription, payable d’avance puis chaque mois. Comptoir+ ne prend pas de commission sur les commandes des clients. L’argent d’un paiement par carte est encaissé sur le compte Stripe de l’artisan. Les e-mails et les SMS passent par le compte Brevo de l’artisan, à sa charge.</p>` },
-        { h: 'Obligations de l’artisan', body: `<p>L’artisan publie une identité exacte (nom, adresse, SIRET) et désigne son médiateur de la consommation. Il décrit les allergènes des aliments. Il n’écrit qu’aux personnes qui ont accepté le canal utilisé.</p>` },
+        { h: 'Obligations de l’artisan', body: `<p>L’artisan publie une identité exacte (nom, adresse, SIRET). Il décrit les allergènes des aliments. Il n’écrit qu’aux personnes qui ont accepté le canal utilisé.</p>` },
         { h: 'Fin de l’abonnement', body: `<p>L’artisan peut arrêter l’abonnement depuis Ma boutique, dans son espace. L’arrêt ferme la boutique : elle n’est plus visible, et l’espace artisan ne permet plus de la gérer. Les prélèvements suivants s’arrêtent. Les commandes déjà enregistrées restent conservées.</p>` },
         { h: 'Responsabilité', body: `<p>JaySolution fournit l’outil. La responsabilité liée à l’abonnement est limitée au montant payé pendant les douze derniers mois, sauf faute lourde, dol ou dommage corporel.</p><p>Le droit français s’applique. Pour un artisan professionnel, le tribunal compétent est celui du ressort de ${escapeHtml(PUBLISHER.address)}, sous réserve des règles impératives.</p>` },
       ]);
@@ -5044,7 +5044,6 @@ function qrMatrix(text) {
         vat: legal.vatNumber || '',
         capital: legal.capital || '',
         director: legal.director || legal.companyName || shop?.name || '',
-        mediator: legal.mediator || '',
         address: legal.address || shop?.address || '',
         phone: shop?.phone || '',
         email: shop?.email || '',
@@ -5092,7 +5091,7 @@ function qrMatrix(text) {
         { h: 'Commande', body: `<p>Les prix affichés sont TTC. Le client choisit un jour et un créneau de trente minutes. La commande est préparée pour ce retrait.</p><p>Les allergènes figurent sur la fiche du produit. Le client les lit avant de commander.</p>` },
         { h: 'Paiement', body: `<p>Le règlement se fait au retrait, au comptoir, sauf lorsque la boutique propose le paiement par carte. Dans ce cas, la carte est encaissée par la boutique. Un article au poids est une estimation : le montant suit le poids servi, et la commande se règle au retrait.</p>` },
         { h: 'Annulation et rétractation', body: `<p>Tant que la commande n’est pas préparée et que le créneau n’a pas commencé, le client peut l’annuler depuis son compte. Si la carte a déjà été débitée, le montant est recrédité sur la même carte.</p><p>Les denrées périssables et les produits préparés pour une date de retrait ne sont pas soumis au délai de rétractation de quatorze jours. Pour un autre produit, le client dispose de quatorze jours à compter de la réception pour se rétracter, en écrivant à ${mail}.</p>` },
-        { h: 'Litige', body: `<p>${seller.mediator ? `Médiateur de la consommation : ${escapeHtml(seller.mediator)}.` : 'La boutique indique ici le médiateur de la consommation auquel elle a adhéré. En attendant, le client peut consulter la liste officielle : <a href="https://www.economie.gouv.fr/mediation-conso" target="_blank" rel="noopener">mediation-conso</a>.'}</p><p>Le droit français s’applique. <a href="${base}">Retour à la boutique</a></p>` },
+        { h: 'Litige', body: `<p>Le droit français s’applique. <a href="${base}">Retour à la boutique</a></p>` },
       ]);
     }
 
@@ -7516,7 +7515,7 @@ function qrMatrix(text) {
             vatNumber: document.getElementById('s-legal-vat').value.trim(),
             capital: document.getElementById('s-legal-capital').value.trim(),
             director: document.getElementById('s-legal-director').value.trim(),
-            mediator: document.getElementById('s-legal-mediator').value.trim(),
+            mediator: String(shop?.legal?.mediator || draft?.legal?.mediator || '').trim(),
             address: document.getElementById('s-legal-address').value.trim(),
           },
           banner_url: document.getElementById('s-banner').value.trim(),
@@ -7657,7 +7656,6 @@ function qrMatrix(text) {
                 <label>Capital social <input id="s-legal-capital" value="${escapeHtml(s.legal?.capital || '')}" placeholder="Vide pour un entrepreneur individuel" /></label>
                 <label>Directeur de la publication <input id="s-legal-director" value="${escapeHtml(s.legal?.director || '')}" /></label>
                 <label class="full">Adresse légale <input id="s-legal-address" value="${escapeHtml(s.legal?.address || s.address || '')}" placeholder="Adresse publiée dans les mentions" /></label>
-                <label class="full">Médiateur de la consommation <input id="s-legal-mediator" value="${escapeHtml(s.legal?.mediator || '')}" placeholder="Nom et site du médiateur auquel vous avez adhéré" /></label>
               </div>
             </details>
             <details class="settings-fold">
