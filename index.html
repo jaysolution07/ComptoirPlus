@@ -1051,6 +1051,7 @@
     .cart-list li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
     .cart-total { font-weight: 700; margin: 8px 0 16px; }
     .cart-empty { color: var(--muted); }
+    .stock-warning { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: #fff6e8; color: #6a4a16; font-size: 0.88rem; }
     .checkout-form { display: flex; flex-direction: column; gap: 10px; }
     .checkout-form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 600; }
     .checkout-note { font-size: 0.8rem; color: var(--muted); text-align: center; }
@@ -2897,6 +2898,28 @@
       const grams = Math.round(Number(raw) * 1000);
       if (grams < 1 || grams > 50000) return null;
       return grams;
+    }
+
+    function stockWarningText(warning) {
+      const name = warning?.name || 'cet article';
+      const unit = warning?.soldBy === 'weight' ? 'weight' : 'piece';
+      const asked = formatStockQty(unit, Number(warning?.requested) || 0);
+      const left = Math.max(0, Number(warning?.available) || 0);
+      if (left <= 0.0005) {
+        return `Il n’y aura pas de « ${name} » : la quantité demandée (${asked}) ne sera pas disponible.`;
+      }
+      return `Il n’y aura pas toute la quantité de « ${name} » : vous en demandez ${asked}, il en reste ${formatStockQty(unit, left)}.`;
+    }
+
+    function orderStockWarnings(order) {
+      return (order?.items || [])
+        .filter((item) => item?.stockShort)
+        .map((item) => stockWarningText({
+          name: item.name,
+          soldBy: item.soldBy === 'weight' ? 'weight' : 'piece',
+          requested: item.soldBy === 'weight' ? (Number(item.requestedGrams) || 0) / 1000 : Number(item.quantity) || 0,
+          available: item.stockAvailable,
+        }));
     }
 
     function orderItemText(item) {
@@ -5718,6 +5741,11 @@ function qrMatrix(text) {
       for (const row of occupancy || []) {
         slotTaken.set(new Date(row.slot).toISOString(), Number(row.taken) || 0);
       }
+      const stockLeft = new Map();
+      const { data: stockRows } = await supabase.rpc('product_stock_remaining', { shop_slug: slug });
+      for (const row of stockRows || []) {
+        stockLeft.set(row.product_id, Math.max(0, Number(row.remaining) || 0));
+      }
       const pieceTaken = new Map();
       if (shop.kind === 'itinerant') {
         const { data: pieces } = await supabase.rpc('pickup_piece_occupancy', { shop_slug: slug });
@@ -5994,6 +6022,13 @@ function qrMatrix(text) {
           ? weightCents(saleCents(product), cart[product.id])
           : saleCents(product) * cart[product.id];
         const totalCents = cartItems.reduce((sum, product) => sum + lineCentsFor(product), 0);
+        const stockWarnings = cartItems.map((product) => {
+          if (!stockLeft.has(product.id)) return '';
+          const need = soldByWeight(product) ? (cart[product.id] || 0) / 1000 : (cart[product.id] || 0);
+          const left = stockLeft.get(product.id) || 0;
+          if (need - left <= 0.0005) return '';
+          return stockWarningText({ name: product.name, soldBy: soldByWeight(product) ? 'weight' : 'piece', requested: need, available: left });
+        }).filter(Boolean);
         const days = pickupDays();
         if (!days.some((day) => day.key === chosenPickupDay)) chosenPickupDay = days[0]?.key || '';
         const selectedDay = days.find((day) => day.key === chosenPickupDay);
@@ -6008,6 +6043,7 @@ function qrMatrix(text) {
                 ${cartItems.map((p) => `<li><span>${escapeHtml(soldByWeight(p) ? `${p.name} · ${formatWeight(cart[p.id])}` : `${p.name} × ${cart[p.id]}`)}</span><span>${soldByWeight(p) ? 'environ ' : ''}${formatPrice(lineCentsFor(p))}</span></li>`).join('')}
               </ul>
               <p class="cart-total">${hasWeight ? 'Total estimé' : 'Total TTC'} : ${formatPrice(totalCents)}</p>
+              ${stockWarnings.map((text) => `<p class="stock-warning">${escapeHtml(text)}</p>`).join('')}
 
               <form class="checkout-form" id="checkout-form">
                 <label>Nom
@@ -6213,6 +6249,7 @@ function qrMatrix(text) {
               </div>
 
               ${order.weightEstimate ? '<p>Le montant est une estimation selon le poids demandé. Il sera ajusté au poids servi, et réglé au retrait.</p>' : ''}
+              ${(order.stockWarnings || []).map((warning) => `<p class="stock-warning">${escapeHtml(stockWarningText(warning))}</p>`).join('')}
               ${order.status === 'PENDING_PAYMENT' && order.paymentMode !== 'card' && !order.weightEstimate ? '<p>Votre commande est enregistrée. Le règlement se fait au retrait, au comptoir.</p>' : ''}
               ${order.status === 'PENDING_PAYMENT' && order.paymentMode === 'card' ? '<p>Le paiement par carte est en cours de vérification.</p>' : ''}
 
@@ -6393,6 +6430,7 @@ function qrMatrix(text) {
           </div>
           <p>📅 ${fmtDateTime(o.created_at)} · 🛍️ ${o.items.map((i) => orderItemText(i)).join(', ')}</p>
           ${String(o.comment || '').trim() ? `<p class="order-note">${escapeHtml(o.comment)}</p>` : ''}
+          ${orderStockWarnings(o).map((text) => `<p class="stock-warning">${escapeHtml(text)}</p>`).join('')}
           <p><strong>${(o.items || []).some((item) => !item.outOfStock && item.soldBy === 'weight' && item.actualGrams == null) ? 'Total estimé' : 'Total'} : ${formatPrice(Math.round(o.totals.basketPrice * 100))}</strong> · Retrait : ${fmtDateTime(o.pickup_datetime)}</p>
           ${orderCancelHtml(o)}
         </div>
