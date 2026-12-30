@@ -4986,6 +4986,20 @@ function qrMatrix(text) {
       return `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6, 9)} ${digits.slice(9)}`;
     }
 
+    function normalizeVat(value) {
+      return String(value || '').toUpperCase().replace(/[\s.]/g, '');
+    }
+
+    function validVat(value) {
+      const vat = normalizeVat(value);
+      return !vat || /^FR[0-9A-Z]{2}\d{9}$/.test(vat);
+    }
+
+    function formatVat(value) {
+      const vat = normalizeVat(value);
+      return validVat(vat) ? vat : '';
+    }
+
     function legalArticle(title, sections) {
       const back = isAdminArea()
         ? `<p><a href="${session && profile?.role === 'admin' ? '#/admin/dashboard' : '#/admin'}">← Retour à l’espace artisan</a></p>`
@@ -5012,7 +5026,9 @@ function qrMatrix(text) {
           { h: 'Directeur de la publication', body: `<p>${escapeHtml(PUBLISHER.name)}, en qualité d’éditeur.</p>` },
           { h: 'Hébergement', body: hostParagraph() },
           { h: 'Objet du site', body: `<p>Comptoir+ est la boutique en ligne click and collect proposée aux artisans. L’abonnement est décrit dans les <a href="${legalHref('conditions')}">conditions d’abonnement</a>. Le traitement des données est décrit dans la <a href="${legalHref('confidentialite')}">politique de confidentialité</a>.</p>` },
-          { h: 'Propriété intellectuelle', body: `<p>Les textes, le logo et l’interface de Comptoir+ sont protégés. Toute reproduction non autorisée est interdite. Les marques citées, dont Brevo et Stripe, appartiennent à leurs titulaires.</p>` },
+          { h: 'Propriété intellectuelle', body: `<p>Les textes, le logo et l’interface de Comptoir+ sont protégés. Toute reproduction, représentation ou adaptation, même partielle, est interdite sans autorisation écrite. Les marques citées, dont Brevo et Stripe, appartiennent à leurs titulaires.</p>` },
+          { h: 'Données personnelles', body: `<p>Les données des comptes artisans et des commandes sont traitées pour fournir le service. Les droits d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité s’exercent en écrivant à ${mail}. Le détail figure dans la <a href="${legalHref('confidentialite')}">politique de confidentialité</a>.</p>` },
+          { h: 'Responsabilité', body: `<p>Comptoir+ s’efforce de tenir les informations du site à jour. L’éditeur ne peut pas garantir l’absence d’erreur, ni répondre des pannes de l’appareil de l’utilisateur ou des sites tiers accessibles par un lien.</p>` },
         ]);
         return;
       }
@@ -5022,7 +5038,11 @@ function qrMatrix(text) {
           { h: 'Données utilisées', body: `<p>Compte artisan : e-mail, mot de passe stocké de façon illisible par l’hébergeur, nom de la boutique, adresse, téléphone, contenus publiés, informations de facturation de l’abonnement.</p><p>Client d’une boutique : nom, e-mail, téléphone s’il est indiqué, commandes, créneau de retrait, et le choix d’accepter ou non les newsletters. Une commande passée sans compte sert à préparer le retrait. Elle n’est pas ajoutée au carnet clients.</p>` },
           { h: 'Pourquoi', body: `<p>Fournir la boutique, encaisser l’abonnement, sécuriser les accès, répondre aux demandes. L’envoi d’une newsletter ou d’un SMS n’a lieu que si la personne a accepté ce canal. L’acceptation des e-mails n’autorise pas les SMS.</p><p>Bases : exécution du contrat, obligation comptable, intérêt légitime pour la sécurité des accès, consentement pour les messages commerciaux.</p>` },
           { h: 'Destinataires', body: `<p>${escapeHtml(HOST.site.name)} diffuse les pages du site. ${escapeHtml(HOST.data.name)} héberge les comptes, les commandes et la base. Stripe encaisse l’abonnement Comptoir+ et, si l’artisan l’a activé, les paiements par carte de ses clients, sur le compte Stripe de l’artisan. Brevo envoie les e-mails et les SMS seulement si l’artisan a relié son propre compte Brevo. Comptoir+ ne vend pas ces données.</p>` },
-          { h: 'Durée et droits', body: `<p>Le compte est conservé pendant le contrat. Les pièces liées à la facturation sont conservées dix ans. Vous pouvez demander l’accès, la rectification, l’effacement, la limitation, l’opposition et la portabilité en écrivant à ${mail}. Vous pouvez aussi saisir la CNIL, <a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>.</p><p>La connexion est mémorisée dans ce navigateur pour garder la session ouverte. Ce stockage est nécessaire au fonctionnement. Comptoir+ ne dépose pas de traceur publicitaire et ne mesure pas l’audience.</p>` },
+          { h: 'Durée de conservation', body: `<p>Le compte artisan est conservé pendant le contrat. Le compte client d’une boutique est conservé tant qu’il existe. Une commande est conservée pour le retrait, puis archivée dix ans au titre des obligations comptables. Les pièces liées à la facturation de l’abonnement sont conservées dix ans. Le choix d’une newsletter ou d’un SMS est conservé jusqu’au retrait de ce choix.</p>` },
+          { h: 'Droits', body: `<p>Vous pouvez demander l’accès, la rectification, l’effacement, la limitation, l’opposition et la portabilité en écrivant à ${mail}. Pour une commande, la demande s’adresse aussi à l’artisan vendeur. Vous pouvez saisir la CNIL, <a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>.</p>` },
+          { h: 'Cookies et stockage local', body: `<p>Comptoir+ ne dépose pas de cookie publicitaire et ne mesure pas l’audience. La connexion est mémorisée dans le stockage local de ce navigateur pour garder la session ouverte. Le nom de la boutique et le choix newsletter en cours d’inscription peuvent être gardés le temps de la visite. Ce stockage est nécessaire au fonctionnement. Il n’y a pas de bandeau, faute de traceur soumis à consentement.</p>` },
+          { h: 'Sécurité', body: `<p>Les mots de passe sont stockés de façon illisible par l’hébergeur. Les accès aux commandes et au carnet clients sont limités à la boutique concernée et à l’outil qui l’héberge. Les échanges avec le site passent par une connexion chiffrée.</p>` },
+          { h: 'Contact', body: `<p>Pour une question sur les données Comptoir+ : ${mail}, ${escapeHtml(PUBLISHER.address)}.</p>` },
         ]);
         return;
       }
@@ -5041,7 +5061,7 @@ function qrMatrix(text) {
         name: legal.companyName || shop?.name || '',
         form: legal.legalForm || '',
         siret: legal.siret || '',
-        vat: legal.vatNumber || '',
+        vat: formatVat(legal.vatNumber),
         capital: legal.capital || '',
         director: legal.director || legal.companyName || shop?.name || '',
         address: legal.address || shop?.address || '',
@@ -5073,25 +5093,37 @@ function qrMatrix(text) {
         legalArticle(`Mentions légales — ${seller.shopName}`, [
           { h: 'Vendeur', body: identity + `<p>Directeur de la publication : ${escapeHtml(seller.director)}.</p>` },
           { h: 'Édition technique', body: `<p>Cette boutique est éditée avec Comptoir+, proposé par ${escapeHtml(PUBLISHER.name)} — ${escapeHtml(PUBLISHER.trade)}, SIRET ${escapeHtml(PUBLISHER.siret)}.</p>${hostParagraph()}` },
+          { h: 'Propriété intellectuelle', body: `<p>Les textes, photos, logo et présentation de cette boutique appartiennent à ${escapeHtml(seller.name || seller.shopName)} ou à leurs auteurs. Toute reproduction, même partielle, est interdite sans autorisation écrite. L’outil Comptoir+ reste la propriété de ${escapeHtml(PUBLISHER.trade)}.</p>` },
+          { h: 'Données personnelles', body: `<p>Les informations données pour un compte ou une commande servent à préparer le retrait et à la relation avec la boutique. Vous pouvez demander l’accès, la rectification, l’effacement ou l’opposition en écrivant à ${mail}. Le détail figure dans la <a href="${base}/confidentialite">politique de confidentialité</a>.</p>` },
+          { h: 'Responsabilité', body: `<p>La boutique s’efforce de tenir ses prix, ses produits et ses allergènes à jour. Elle ne peut pas garantir l’absence d’erreur, ni répondre des pannes de l’appareil du client ou des sites tiers accessibles par un lien.</p>` },
           { h: 'Documents', body: `<p><a href="${base}/confidentialite">Confidentialité</a> · <a href="${base}/conditions">Conditions de vente</a> · <a href="${base}">Retour à la boutique</a></p>` },
         ]);
         return;
       }
       if (page === 'confidentialite') {
         legalArticle(`Confidentialité — ${seller.shopName}`, [
-          { h: 'Responsable', body: `<p>Le responsable des données de cette boutique est ${escapeHtml(seller.name || seller.shopName)}. Contact : ${mail}.</p><p>${escapeHtml(PUBLISHER.trade)} fournit l’outil Comptoir+ et traite ces données pour le compte de la boutique.</p>` },
+          { h: 'Responsable', body: `<p>Le responsable des données de cette boutique est ${escapeHtml(seller.name || seller.shopName)}${seller.address ? `, ${escapeHtml(seller.address)}` : ''}. Contact : ${mail}.</p><p>${escapeHtml(PUBLISHER.trade)} fournit l’outil Comptoir+ et traite ces données pour le compte de la boutique.</p>` },
           { h: 'Données et usages', body: `<p>Nom, e-mail, téléphone s’il est donné, contenu de la commande, créneau de retrait, et le choix newsletter. Le compte sert à retrouver les commandes. La newsletter n’est envoyée que si la case a été cochée. Un SMS n’est envoyé que si ce canal a été accepté à part.</p><p>Une commande sans compte est utilisée pour le retrait. Elle n’alimente pas le carnet clients et ne déclenche pas de message commercial.</p>` },
           { h: 'Destinataires', body: `<p>La boutique, ${escapeHtml(HOST.site.name)} pour les pages, ${escapeHtml(HOST.data.name)} pour les comptes et les commandes, Stripe si un paiement par carte est encaissé par la boutique, et Brevo si la boutique a relié son compte d’envoi. Les données ne sont pas vendues.</p>` },
-          { h: 'Droits', body: `<p>Vous pouvez demander l’accès, la rectification, l’effacement, la limitation, l’opposition et la portabilité en écrivant à ${mail}. Vous pouvez aussi saisir la CNIL, <a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>.</p><p>La connexion au compte est mémorisée dans ce navigateur. Ce stockage est nécessaire pour rester connecté. Il n’y a pas de traceur publicitaire.</p><p><a href="${base}">Retour à la boutique</a></p>` },
+          { h: 'Durée de conservation', body: `<p>Le compte client est conservé tant qu’il existe. Une commande est conservée pour le retrait, puis archivée dix ans au titre des obligations comptables. Le choix newsletter ou SMS est conservé jusqu’à son retrait. Une commande passée sans compte suit la même durée pour le retrait et la comptabilité.</p>` },
+          { h: 'Droits', body: `<p>Vous pouvez demander l’accès, la rectification, l’effacement, la limitation, l’opposition et la portabilité en écrivant à ${mail}. Vous pouvez aussi saisir la CNIL, <a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>.</p>` },
+          { h: 'Cookies et stockage local', body: `<p>Cette boutique ne dépose pas de cookie publicitaire et ne mesure pas l’audience. La connexion au compte est mémorisée dans le stockage local de ce navigateur. Le panier reste dans la page pendant la visite. Ce stockage est nécessaire au fonctionnement. Il n’y a pas de bandeau, faute de traceur soumis à consentement.</p>` },
+          { h: 'Sécurité', body: `<p>Les mots de passe sont stockés de façon illisible par l’hébergeur. Seule la boutique, et l’outil qui l’héberge, accèdent aux commandes et au carnet clients. Les échanges passent par une connexion chiffrée.</p>` },
+          { h: 'Contact', body: `<p>Pour une question sur vos données : ${mail}${seller.address ? `, ${escapeHtml(seller.address)}` : ''}.</p><p><a href="${base}">Retour à la boutique</a></p>` },
         ]);
         return;
       }
       legalArticle(`Conditions de vente — ${seller.shopName}`, [
+        { h: 'Objet', body: `<p>Ces conditions régissent la commande en ligne et le retrait auprès de ${escapeHtml(seller.shopName)}. Le client commande sur la boutique, puis retire ses achats au créneau choisi.</p>` },
         { h: 'Vendeur', body: identity },
-        { h: 'Commande', body: `<p>Les prix affichés sont TTC. Le client choisit un jour et un créneau de trente minutes. La commande est préparée pour ce retrait.</p><p>Les allergènes figurent sur la fiche du produit. Le client les lit avant de commander.</p>` },
-        { h: 'Paiement', body: `<p>Le règlement se fait au retrait, au comptoir, sauf lorsque la boutique propose le paiement par carte. Dans ce cas, la carte est encaissée par la boutique. Un article au poids est une estimation : le montant suit le poids servi, et la commande se règle au retrait.</p>` },
+        { h: 'Commande', body: `<p>Les prix affichés sont TTC. Le client choisit un jour et un créneau. La commande est enregistrée pour ce retrait.</p><p>Les allergènes figurent sur la fiche du produit. Le client les lit avant de commander.</p>` },
+        { h: 'Préparation et retrait', body: `<p>La commande est préparée pour le créneau choisi. Elle est à retirer au lieu indiqué par la boutique, à partir du début de ce créneau.</p>` },
+        { h: 'Poids et produits', body: `<p>Un article au poids est une estimation. Le montant suit le poids réellement servi, et la commande se règle au retrait.</p>` },
+        { h: 'Paiement', body: `<p>Le règlement se fait au retrait, au comptoir, sauf lorsque la boutique propose le paiement par carte. Dans ce cas, la carte est encaissée par la boutique.</p>` },
+        { h: 'Disponibilité', body: `<p>Si le stock suivi d’un produit ne suffit pas, le client en est prévenu avant de commander. La commande peut tout de même être passée. La quantité servie peut alors être inférieure à celle demandée.</p>` },
         { h: 'Annulation et rétractation', body: `<p>Tant que la commande n’est pas préparée et que le créneau n’a pas commencé, le client peut l’annuler depuis son compte. Si la carte a déjà été débitée, le montant est recrédité sur la même carte.</p><p>Les denrées périssables et les produits préparés pour une date de retrait ne sont pas soumis au délai de rétractation de quatorze jours. Pour un autre produit, le client dispose de quatorze jours à compter de la réception pour se rétracter, en écrivant à ${mail}.</p>` },
-        { h: 'Litige', body: `<p>Le droit français s’applique. <a href="${base}">Retour à la boutique</a></p>` },
+        { h: 'Propriété intellectuelle', body: `<p>Les textes, photos et visuels de la boutique appartiennent à ${escapeHtml(seller.name || seller.shopName)} ou à leurs auteurs. Toute reproduction, même partielle, est interdite sans autorisation écrite.</p>` },
+        { h: 'Litige', body: `<p>Le droit français s’applique. Tout litige relève des tribunaux du ressort de l’adresse du vendeur, sous réserve des règles impératives, notamment celles qui protègent le consommateur. <a href="${base}">Retour à la boutique</a></p>` },
       ]);
     }
 
@@ -7512,7 +7544,7 @@ function qrMatrix(text) {
             companyName: document.getElementById('s-legal-name').value.trim(),
             legalForm: document.getElementById('s-legal-form').value.trim(),
             siret: document.getElementById('s-legal-siret').value.trim(),
-            vatNumber: document.getElementById('s-legal-vat').value.trim(),
+            vatNumber: normalizeVat(document.getElementById('s-legal-vat').value),
             capital: document.getElementById('s-legal-capital').value.trim(),
             director: document.getElementById('s-legal-director').value.trim(),
             mediator: String(shop?.legal?.mediator || draft?.legal?.mediator || '').trim(),
@@ -7652,10 +7684,11 @@ function qrMatrix(text) {
                 <label>Raison sociale ou nom <input id="s-legal-name" value="${escapeHtml(s.legal?.companyName || '')}" placeholder="Le Fournil des Prés" /></label>
                 <label>Forme juridique <input id="s-legal-form" value="${escapeHtml(s.legal?.legalForm || '')}" placeholder="Entrepreneur individuel, SARL…" /></label>
                 <label>SIRET <input id="s-legal-siret" inputmode="numeric" value="${escapeHtml(s.legal?.siret || '')}" placeholder="14 chiffres" /></label>
-                <label>N° de TVA <input id="s-legal-vat" value="${escapeHtml(s.legal?.vatNumber || '')}" placeholder="Si vous êtes assujetti" /></label>
+                <label>N° de TVA <input id="s-legal-vat" value="${escapeHtml(formatVat(s.legal?.vatNumber) || s.legal?.vatNumber || '')}" placeholder="FR12345678901, si vous êtes assujetti" /></label>
                 <label>Capital social <input id="s-legal-capital" value="${escapeHtml(s.legal?.capital || '')}" placeholder="Vide pour un entrepreneur individuel" /></label>
                 <label>Directeur de la publication <input id="s-legal-director" value="${escapeHtml(s.legal?.director || '')}" /></label>
-                <label class="full">Adresse légale <input id="s-legal-address" value="${escapeHtml(s.legal?.address || s.address || '')}" placeholder="Adresse publiée dans les mentions" /></label>
+                <label class="full">Adresse légale <input id="s-legal-address" value="${escapeHtml(s.legal?.address || s.address || '')}" placeholder="Rue, code postal et commune, publiés dans les mentions" /></label>
+                <p class="home-hint full">Le numéro de TVA n’apparaît que s’il a la forme FR, puis 11 caractères. Laissez-le vide si vous n’êtes pas assujetti.</p>
               </div>
             </details>
             <details class="settings-fold">
@@ -7955,6 +7988,11 @@ function qrMatrix(text) {
               alert(`${label} est ouvert : indiquez au moins une plage.`);
               return;
             }
+          }
+          const vatField = document.getElementById('s-legal-vat');
+          if (vatField && !validVat(vatField.value)) {
+            alert('Le numéro de TVA doit être vide, ou commencer par FR suivi de 11 caractères.');
+            return;
           }
           const button = document.getElementById('save-settings');
           const started = markAction(button, 'Enregistré');
